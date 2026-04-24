@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "ClickySim",
+  "version": "0.1.0",
+  "description": "Clickable gcsim for Genshin Optimizer",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["*://frzyc.github.io/*"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://frzyc.github.io/genshin-optimizer/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  }
+}

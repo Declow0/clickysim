@@ -1,0 +1,617 @@
+/* ═══ ROTATION DETAIL (transparent container) ═══ */
+.go-ext-root .rot-detail {
+  margin: 0 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ═══ SUMMARY PANELS ═══ */
+.go-ext-root .rot-summary-row {
+  /* auto-fit wraps a panel when two can't fit at their min width — no @container query needed */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 10px;
+}
+
+.go-ext-root .rot-panel {
+  background: var(--content-dark);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.go-ext-root .stats-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.go-ext-root .block-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  text-align: center;
+  width: 100%;
+}
+
+.go-ext-root .stats-table {
+  /* Fixed value columns keep DPS/DMG/TIME labels and AVG/MIN/Q₂/MAX cells in
+     identical positions across stacked panels; spark is the only flex column. */
+  display: grid;
+  grid-template-columns: auto repeat(4, 65px) minmax(20px, 1fr);
+  gap: 6px 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.go-ext-root .stat-spark {
+  position: relative;
+  width: 100%;
+  height: 12px;
+}
+
+.go-ext-root .spark-line {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgb(255 255 255 / 12%);
+  transform: translateY(-50%);
+}
+
+.go-ext-root .spark-dot {
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+/* Expand hit area without affecting visual size */
+.go-ext-root .spark-dot::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+
+.go-ext-root .spark-dot.highlighted {
+  transform: translate(-50%, -50%) scale(1.25);
+  z-index: 3;
+}
+
+.go-ext-root .spark-dot.dimmed {
+  opacity: 0.3;
+}
+
+/* ═══ BREAKDOWN SELECTOR ROW ═══ */
+.go-ext-root .breakdown-sel-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.go-ext-root .breakdown-sel-group {
+  display: flex;
+  gap: 4px;
+  padding: 2px 3px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid var(--divider);
+}
+
+.go-ext-root .breakdown-mode-btn {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.go-ext-root .breakdown-mode-btn:hover {
+  background: rgb(255 255 255 / 5%);
+}
+
+.go-ext-root .breakdown-mode-btn.active {
+  background: var(--brand500);
+  color: var(--text-primary);
+  border-color: var(--brand500);
+}
+.go-ext-root .breakdown-mode-pct {
+  font-size: 8px;
+  margin-left: 2px;
+  font-weight: 600;
+}
+.go-ext-root .breakdown-mode-pct.up {
+  color: var(--c-max);
+}
+.go-ext-root .breakdown-mode-pct.down {
+  color: var(--c-min);
+}
+
+/* ═══ DPS BREAKDOWN ═══ */
+.go-ext-root .breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.go-ext-root .breakdown-char {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.go-ext-root .breakdown-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.go-ext-root .breakdown-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+
+.go-ext-root .breakdown-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.go-ext-root .breakdown-name {
+  font-size: 13px;
+  font-weight: 500;
+  width: 80px;
+  flex-shrink: 0;
+}
+.go-ext-root .breakdown-total {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 55px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.go-ext-root .breakdown-pct {
+  font-size: 11px;
+  color: var(--text-disabled);
+  width: 36px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Two-bar area (element + source) */
+.go-ext-root .bar-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: relative;
+}
+
+.go-ext-root .bar-track {
+  height: 10px;
+  background: rgb(255 255 255 / 3%);
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  position: relative;
+  gap: 1px;
+}
+
+.go-ext-root .bar-group {
+  display: flex;
+  height: 100%;
+  min-width: 0;
+}
+
+.go-ext-root .bar-seg {
+  height: 100%;
+  transition:
+    width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.15s ease;
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.go-ext-root .bar-seg.highlighted {
+  filter: brightness(1.4);
+  z-index: 2;
+}
+
+.go-ext-root .bar-seg.dimmed {
+  filter: brightness(0.5);
+}
+
+/* Element tooltip (rendered as real DOM to escape bar-track overflow:hidden) */
+.go-ext-root .elem-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 5px));
+  padding: 3px 8px;
+  background: #000;
+  font-size: 11px;
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Sub-breakdown legend */
+.go-ext-root .breakdown-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-left: 36px;
+  padding-right: 99px;
+  margin-top: 1px;
+}
+
+.go-ext-root .legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 3px;
+  transition: background 0.15s ease;
+}
+
+.go-ext-root .legend-item.highlighted {
+  background: rgb(255 255 255 / 8%);
+}
+
+.go-ext-root .legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.go-ext-root .elem-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+.go-ext-root .legend-value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Reaction name styling */
+.go-ext-root .reaction-name {
+  font-weight: 500;
+}
+
+/* Lunar reactions: gradient text + italic (background set inline per reaction type) */
+.go-ext-root .lunar-reaction {
+  font-style: italic;
+  font-weight: 600;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  padding-right: 2px;
+}
+
+/* Reaction icons (combined element pair) */
+.go-ext-root .reaction-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.go-ext-root .reaction-pair svg {
+  width: 13px;
+  height: 13px;
+}
+.go-ext-root .reaction-pair .plus {
+  font-size: 8px;
+  color: var(--text-disabled);
+  margin: 0 1px;
+}
+
+/* ═══ STAT TABLE CELLS ═══ */
+.go-ext-root .stat-label {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-disabled);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  padding-right: 4px;
+}
+
+.go-ext-root .cell-tag {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.9;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+}
+
+.go-ext-root .cell-value {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: right;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.go-ext-root .cell-value.dimmed {
+  opacity: 0.4;
+}
+
+.go-ext-root .c-min {
+  color: var(--c-min);
+}
+.go-ext-root .c-max {
+  color: var(--c-max);
+}
+.go-ext-root .c-avg {
+  color: var(--c-avg);
+}
+.go-ext-root .c-q2 {
+  color: var(--c-q2);
+}
+
+/* ═══ SETTINGS PANELS (Enemy & Simulation) ═══ */
+.go-ext-root .settings-panel-wrap {
+  padding: 0 20px;
+  margin: 4px 0;
+}
+
+.go-ext-root .settings-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--content-dark);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  cursor: pointer;
+  font-size: 12px;
+  user-select: none;
+}
+.go-ext-root .settings-summary:hover {
+  background: var(--content-normal);
+}
+.go-ext-root .settings-summary.expanded {
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.go-ext-root .settings-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.go-ext-root .settings-info {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+.go-ext-root .settings-sep {
+  color: var(--text-disabled);
+  flex-shrink: 0;
+}
+.go-ext-root .info-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.go-ext-root .info-group.immune {
+  color: #ef5350;
+}
+.go-ext-root .settings-chevron {
+  margin-left: auto;
+  color: var(--text-secondary);
+  transition: transform 0.2s;
+  flex-shrink: 0;
+}
+.go-ext-root .settings-chevron.open {
+  transform: rotate(180deg);
+}
+
+.go-ext-root .settings-body {
+  background: var(--content-dark);
+  border: 1px solid var(--border-card);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.go-ext-root .settings-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.go-ext-root .settings-row label {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.go-ext-root .settings-lbl {
+  width: 50px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.go-ext-root .field-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.go-ext-root .field-group .settings-lbl {
+  width: auto;
+}
+
+.go-ext-root .settings-row input[type="number"] {
+  background: var(--content-normal);
+  color: var(--text-primary);
+  border: 1px solid var(--divider);
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  appearance: textfield;
+}
+.go-ext-root .settings-row input[type="number"]::-webkit-outer-spin-button,
+.go-ext-root .settings-row input[type="number"]::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.go-ext-root .settings-row input[type="number"]:focus {
+  border-color: var(--primary);
+}
+.go-ext-root .settings-input-md {
+  width: 75px;
+}
+.go-ext-root .settings-input-sm {
+  width: 55px;
+}
+.go-ext-root .settings-input-xs {
+  width: 45px;
+}
+.go-ext-root .settings-hint {
+  color: var(--text-disabled);
+  font-size: 11px;
+}
+.go-ext-root .settings-divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 2px 0;
+}
+
+/* Element icon in settings */
+.go-ext-root .settings-elem-icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+
+/* Inline moon icon in the summary strip (always filled, mirrored) */
+.go-ext-root .settings-moon-icon {
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  flex-shrink: 0;
+  transform: scaleX(-1);
+}
+
+/* ═══ SHARED TOGGLE-CHIP (immunity / frozen / verdant-moon) ═══
+ *
+ * One visual recipe: subtle tile + border, lighter border on hover,
+ * accent-coloured border + white 5% overlay on active. Variant classes
+ * below only specify what is *different* (padding, icon-only layout,
+ * accent hue, custom glow). Keep this invariant so a palette change in
+ * one place propagates everywhere.
+ */
+.go-ext-root .go-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--divider);
+  background: var(--content-normal);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+.go-ext-root .go-toggle:hover {
+  border-color: rgb(255 255 255 / 15%);
+}
+.go-ext-root .go-toggle.active {
+  border-color: currentcolor;
+  background: rgb(255 255 255 / 5%);
+}
+
+/* Icon-only chip (no text label) — tighter, square. */
+.go-ext-root .go-toggle.is-icon {
+  gap: 0;
+  padding: 2px 4px;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* Variant: immunity — slightly smaller font (11 vs 12). */
+.go-ext-root .immunity-btn {
+  font-size: 11px;
+}
+.go-ext-root .immunity-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+/* Variant: frozen — wider padding, cryo active accent with blue-tinted bg. */
+.go-ext-root .frozen-btn {
+  gap: 5px;
+  padding: 4px 10px;
+}
+.go-ext-root .frozen-btn.active {
+  color: var(--cryo);
+  background: rgb(119 162 230 / 10%);
+}
+
+/* Variant: verdant moon — icon-only, lunarbloom accent with glow halo. */
+.go-ext-root .verdant-moons {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+.go-ext-root .verdant-moon {
+  color: rgb(165 200 59 / 70%);
+}
+.go-ext-root .verdant-moon img {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transform: scaleX(-1);
+}
+.go-ext-root .verdant-moon:not(.active) img {
+  filter: grayscale(1) brightness(0.6);
+}
+.go-ext-root .verdant-moon.active {
+  text-shadow: 0 0 10px rgb(165 200 59 / 80%);
+}

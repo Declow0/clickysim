@@ -1,0 +1,43 @@
+{
+  "name": "clickysim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite build --watch --mode development",
+    "build": "tsx scripts/build-extension.ts",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit && biome check src/ && stylelint \"src/**/*.css\" && tsx scripts/lint-security.ts",
+    "lint:fix": "tsc --noEmit && biome check --write src/ && stylelint --fix \"src/**/*.css\" && tsx scripts/lint-security.ts",
+    "lint:security": "tsx scripts/lint-security.ts",
+    "knip": "knip",
+    "format": "biome format --write src/",
+    "extract-data": "tsx scripts/extract-go-data.ts",
+    "generate-icons": "tsx scripts/generate-extension-icons.ts",
+    "build-wasm": "tsx scripts/build-wasm.ts",
+    "production": "bash scripts/production.sh",
+    "production:win": "scripts\\production.bat"
+  },
+  "dependencies": {
+    "i18next": "^25.10.10",
+    "preact": "^10.29.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.11",
+    "@preact/preset-vite": "^2.10.5",
+    "@resvg/resvg-js": "^2.6.2",
+    "@testing-library/preact": "^3.2.4",
+    "@types/chrome": "^0.1.40",
+    "@vitest/coverage-v8": "^4.1.4",
+    "happy-dom": "^20.9.0",
+    "knip": "^6.4.1",
+    "stylelint": "^17.7.0",
+    "stylelint-config-standard": "^40.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8",
+    "vitest": "^4.1.4"
+  }
+}

@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.vite/
+.claude
+
+# Generated data files (run npm run extract-data to regenerate)
+src/data/*
+!src/data/__tests__/
+
+# Generated WASM assets (build with: npm run build-wasm)
+public/assets/
+
+# Generated i18n files (run npm run extract-data to regenerate)
+public/locales/
+src/infrastructure/i18n/keys.ts
+src/data/ability-name-lookup.ts
+
+# Design mockups and docs
+mockup/
+docs/*
+!docs/screenshots
+!docs/screenshots/**
+
+# Superpowers brainstorm sessions
+.superpowers/
+
+# Coverage reports
+coverage/

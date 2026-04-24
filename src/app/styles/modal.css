@@ -1,0 +1,93 @@
+/* ═══ MODAL ═══ */
+.go-ext-root .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 60%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.go-ext-root .modal-dialog {
+  background: var(--content-light);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  width: 600px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 50%);
+  overflow: hidden;
+}
+.go-ext-root .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider);
+  background: linear-gradient(135deg, var(--content-light) 0%, rgb(50 69 153 / 15%) 100%);
+}
+.go-ext-root .modal-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.go-ext-root .modal-header h3 svg {
+  width: 16px;
+  height: 16px;
+}
+.go-ext-root .modal-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.go-ext-root .modal-close:hover {
+  color: var(--text-primary);
+  background: rgb(255 255 255 / 6%);
+}
+.go-ext-root .modal-body {
+  padding: 14px 16px;
+}
+.go-ext-root .modal-body .config-readonly {
+  max-height: 320px;
+}
+.go-ext-root .modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--divider);
+}
+
+/* ═══ PRESET MODAL ═══ */
+.go-ext-root .preset-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.go-ext-root .preset-name-row label {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.go-ext-root .preset-name-input {
+  flex: 1;
+  padding: 5px 8px;
+  background: var(--content-dark);
+  color: var(--text-primary);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+.go-ext-root .preset-name-input:focus {
+  border-color: rgb(255 255 255 / 20%);
+}
+.go-ext-root .preset-name-input::placeholder {
+  color: var(--text-disabled);
+}

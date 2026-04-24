@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "src/infrastructure/content-script/index.ts",
+    "src/infrastructure/service-worker/index.ts",
+    "src/infrastructure/offscreen/offscreen.ts",
+    "src/infrastructure/offscreen/sim-worker.ts",
+    "src/infrastructure/offscreen/agg-worker.ts"
+  ],
+  "project": ["src/**/*.{ts,tsx}"],
+  "ignore": ["vendor/**", "src/calc/types.ts"],
+  "ignoreBinaries": ["go", "scripts\\\\production.bat"],
+  "rules": {
+    "enumMembers": "off"
+  }
+}

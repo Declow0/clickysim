@@ -1,0 +1,410 @@
+/* GO Extension UI — base variables, reset, shared components */
+
+.go-ext-root {
+  /* Backgrounds */
+  --bg-body: #0c1020;
+  --content-dark: #172032;
+  --content-normal: #1b263b;
+  --content-light: #2a364d;
+
+  /* Brand */
+  --brand500: #324599;
+
+  /* Semantic */
+  --primary: #1e78c8;
+  --success: #46a046;
+  --warning: #ffc107;
+  --error: #c83c3c;
+
+  /* Text */
+  --text-primary: rgb(255 255 255 / 90%);
+  --text-secondary: rgb(255 255 255 / 55%);
+  --text-disabled: rgb(255 255 255 / 30%);
+  --wordmark: rgb(245 233 211);
+
+  /* App icon */
+  --icon-circle: rgb(123 93 126);
+  --icon-arcs: rgb(255 217 138);
+
+  /* Focus */
+  --focus-ring: var(--icon-arcs);
+
+  /* Elements */
+  --pyro: #ff3c32;
+  --hydro: #5680ff;
+  --cryo: #77a2e6;
+  --electro: #b25dcd;
+  --anemo: #61dbbb;
+  --geo: #f8ba4e;
+  --dendro: #a5c83b;
+  --physical: #aaa;
+
+  /* Reactions */
+  --vaporize: #ffcb65;
+  --melt: #ffcb65;
+  --spread: #3bc8a7;
+  --aggravate: #3ba0c8;
+  --overloaded: #ff7e9a;
+  --superconduct: #b7b1ff;
+  --electrocharged: #e299fd;
+  --lunarcharged: #ecb8ff;
+  --shattered: #98fffd;
+  --swirl: #66ffcb;
+  --burning: #bf2818;
+  --crystallize: #f8ba4e;
+  --bloom: #47c83b;
+  --burgeon: #c8b33b;
+  --hyperbloom: #3b8dc8;
+  --lunarbloom: #c8efc4;
+  --lunarcrystallize: #fff2ba;
+
+  /* Rarity */
+  --rarity5-a: #695453;
+  --rarity5-b: #e6ac54;
+  --rarity4-a: #595482;
+  --rarity4-b: #b886ca;
+  --rarity3-a: #4a5568;
+  --rarity3-b: #718096;
+
+  /* Borders / Surfaces */
+  --divider: rgb(255 255 255 / 8%);
+  --border-card: rgb(200 200 200 / 8%);
+
+  /* Stat segment */
+  --c-min: #d9534f;
+  --c-max: #5cb85c;
+  --c-avg: #f5f5f5;
+  --c-q2: #5b9bd5;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Transitions */
+  --t-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  box-sizing: border-box;
+  color: var(--text-primary);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.go-ext-root *,
+.go-ext-root *::before,
+.go-ext-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ═══ RESPONSIVE: tighten outer padding/margin on narrow cards ═══ */
+@container (max-width: 480px) {
+  .go-ext-root .ext-card-header,
+  .go-ext-root .char-panel,
+  .go-ext-root .rotation-editor-panel,
+  .go-ext-root .settings-panel-wrap,
+  .go-ext-root .sim-warnings,
+  .go-ext-root .sim-error,
+  .go-ext-root .sim-progress {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .go-ext-root .rot-detail {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+}
+
+/* ═══ EXTENSION CARD ═══ */
+.go-ext-root .ext-card {
+  background: var(--content-light);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  overflow: hidden;
+  margin-bottom: 16px;
+  container-type: inline-size;
+}
+
+.go-ext-root .ext-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--content-light) 0%, rgb(50 69 153 / 15%) 100%);
+  border-bottom: 1px solid var(--divider);
+}
+
+.go-ext-root .ext-card-header h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--wordmark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.go-ext-root .ext-card-header h3 svg {
+  width: 36px;
+  height: 36px;
+  opacity: 0.7;
+}
+
+.go-ext-root .ext-card-header h3 svg .icon-ring {
+  stroke: var(--icon-circle);
+}
+
+.go-ext-root .ext-card-header h3 svg .icon-arcs {
+  stroke: var(--icon-arcs);
+}
+
+/* ═══ BUTTONS ═══
+ * Unified action button. Variants:
+ *   .btn-primary               — filled blue (default)
+ *   .btn-primary.btn-secondary — dark tile (cancel / alt actions)
+ *   .btn-primary.is-large      — 13 px label (main actions: Simulate, Load)
+ *   .btn-primary.is-compact    — full-width, small padding (inline Apply)
+ * State modifiers:
+ *   .btn-primary.copied        — green success flash after copy
+ * Used by: Simulate, Export, Load Data, Refresh (App/SimulateButtons);
+ *   Apply (ParamsPopoverFrame); Copy (ExportModal); Save/Cancel (PresetModal);
+ *   Reset (FeatureErrorCard).
+ */
+.go-ext-root .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 16px;
+  background: var(--primary);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+.go-ext-root .btn-primary:hover:not(:disabled) {
+  background: #2589de;
+}
+.go-ext-root .btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.go-ext-root .btn-primary svg {
+  width: 14px;
+  height: 14px;
+}
+.go-ext-root .btn-primary.copied {
+  background: var(--success);
+}
+
+/* Dark-tile secondary variant (cancel / alt actions) */
+.go-ext-root .btn-primary.btn-secondary {
+  background: var(--content-dark);
+  color: var(--text-secondary);
+  border-color: var(--divider);
+}
+.go-ext-root .btn-primary.btn-secondary:hover:not(:disabled) {
+  background: var(--content-normal);
+  color: var(--text-primary);
+}
+
+/* Size modifiers */
+.go-ext-root .btn-primary.is-large {
+  font-size: 13px;
+}
+.go-ext-root .btn-primary.is-compact {
+  width: 100%;
+  padding: 4px;
+  font-size: 11px;
+  border-radius: 3px;
+  margin-top: 6px;
+}
+
+/* ═══ CONFIG READONLY ═══ */
+.go-ext-root .config-readonly {
+  background: var(--content-dark);
+  color: var(--text-secondary);
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-family: Consolas, Monaco, "Courier New", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  max-height: 160px;
+  overflow-y: auto;
+  white-space: pre;
+  margin: 0;
+}
+
+/* ═══ ERROR DISPLAY ═══ */
+.go-ext-root .sim-error {
+  margin: 8px 20px;
+  padding: 8px 12px;
+  background: rgb(200 60 60 / 15%);
+  border: 1px solid rgb(200 60 60 / 30%);
+  border-radius: var(--radius-sm);
+  color: #ff8080;
+  font-size: 12px;
+  font-family: Consolas, Monaco, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ═══ WARNINGS ═══ */
+.go-ext-root .sim-warnings {
+  margin: 8px 20px;
+  padding: 8px 12px;
+  background: rgb(255 193 7 / 10%);
+  border: 1px solid rgb(255 193 7 / 25%);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.go-ext-root .sim-warning-item {
+  font-size: 12px;
+  color: var(--warning);
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.go-ext-root .sim-warning-item .warn-icon {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+}
+.go-ext-root .sim-warning-item .warn-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 700;
+}
+.go-ext-root .sim-warning-item .warn-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.go-ext-root .sim-warning-item .warn-char-name {
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.go-ext-root .sim-warning-item .warn-text {
+  color: rgb(255 193 7 / 75%);
+}
+
+/* ═══ PROGRESS BAR ═══ */
+.go-ext-root .sim-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.go-ext-root .spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(255 255 255 / 10%);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: go-ext-spin 0.7s linear infinite;
+}
+
+@keyframes go-ext-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.go-ext-root .pbar-track {
+  flex: 1;
+  height: 3px;
+  background: rgb(255 255 255 / 5%);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.go-ext-root .pbar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* ═══ FOCUS VISIBLE ═══ */
+.go-ext-root button:focus-visible,
+.go-ext-root [role="button"]:focus-visible,
+.go-ext-root input:focus-visible,
+.go-ext-root select:focus-visible,
+.go-ext-root [tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Number input spinners — dark theme */
+.go-ext-root input[type="number"] {
+  color-scheme: dark;
+}
+
+/* Small icon button (shared) */
+.go-ext-root .btn-icon-sm {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 1px;
+  border-radius: 2px;
+  display: flex;
+}
+
+/* ═══ ERROR BOUNDARY PANEL ═══ */
+.go-ext-root .rot-panel--error {
+  border-color: rgb(220 60 60 / 60%);
+  background: rgb(220 60 60 / 8%);
+}
+
+.go-ext-root .feature-error-title {
+  font-weight: 600;
+  color: rgb(220 60 60);
+  margin-bottom: 4px;
+}
+
+.go-ext-root .feature-error-message {
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.go-ext-root .feature-error-stack {
+  font-size: 11px;
+  overflow: auto;
+  max-height: 200px;
+}
+
+/* ═══ RARITY GRADIENTS ═══
+ *
+ * Global single-source-of-truth. Any element with class `rarityN` receives
+ * the matching gradient background — no component-specific redefinition
+ * needed. Used by char-avatar, weapon-icon-wrap, artifact-set-icon-wrap,
+ * breakdown-avatar, warn-avatar, char-select-btn, cond-char-btn.
+ */
+.go-ext-root .rarity5 {
+  background: linear-gradient(135deg, var(--rarity5-a), var(--rarity5-b));
+}
+.go-ext-root .rarity4 {
+  background: linear-gradient(135deg, var(--rarity4-a), var(--rarity4-b));
+}
+.go-ext-root .rarity3 {
+  background: linear-gradient(135deg, var(--rarity3-a), var(--rarity3-b));
+}

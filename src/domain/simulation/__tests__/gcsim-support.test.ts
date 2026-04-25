@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 import type { TeamCharacterData } from '@/domain/team'
 import { GCSIM_CHARACTERS, GCSIM_WEAPONS, validateTeamGcsimSupport } from '../gcsim-support'
 
-function makeChar(key: string, weaponKey: string): TeamCharacterData {
+function makeChar(
+  key: string,
+  weaponKey: string,
+  artifacts: Array<{ setKey: string; slotKey: string }> = [],
+): TeamCharacterData {
   return {
     key,
     element: 'pyro',
@@ -12,7 +16,16 @@ function makeChar(key: string, weaponKey: string): TeamCharacterData {
     ascension: 6,
     talent: { auto: 9, skill: 9, burst: 9 },
     weapon: { key: weaponKey, level: 90, ascension: 6, refinement: 1 },
-    artifacts: [],
+    artifacts: artifacts.map((a) => ({
+      setKey: a.setKey,
+      slotKey: a.slotKey as 'flower' | 'plume' | 'sands' | 'goblet' | 'circlet',
+      level: 20,
+      rarity: 5,
+      mainStatKey: 'hp' as const,
+      location: '',
+      lock: false,
+      substats: [],
+    })),
     avatarUrl: '',
   } as TeamCharacterData
 }
@@ -53,5 +66,61 @@ describe('gcsim-support', () => {
     const v = result.get('RaidenShogun')!
     expect(v.characterSupported).toBe(true)
     expect(v.weaponSupported).toBe(true)
+  })
+
+  it('flags unsupported set with ≥2 pieces', () => {
+    const result = validateTeamGcsimSupport([
+      makeChar('Bennett', 'TheCatch', [
+        { setKey: 'ADayCarvedFromRisingWinds', slotKey: 'flower' },
+        { setKey: 'ADayCarvedFromRisingWinds', slotKey: 'plume' },
+        { setKey: 'GladiatorsFinale', slotKey: 'sands' },
+        { setKey: 'GladiatorsFinale', slotKey: 'goblet' },
+      ]),
+    ])
+    const v = result.get('Bennett')!
+    expect(v.unsupportedSets).toEqual(['ADayCarvedFromRisingWinds'])
+  })
+
+  it('does not flag unsupported set with single piece', () => {
+    const result = validateTeamGcsimSupport([
+      makeChar('Bennett', 'TheCatch', [
+        { setKey: 'ADayCarvedFromRisingWinds', slotKey: 'flower' },
+        { setKey: 'GladiatorsFinale', slotKey: 'plume' },
+        { setKey: 'GladiatorsFinale', slotKey: 'sands' },
+        { setKey: 'GladiatorsFinale', slotKey: 'goblet' },
+        { setKey: 'GladiatorsFinale', slotKey: 'circlet' },
+      ]),
+    ])
+    const v = result.get('Bennett')!
+    expect(v.unsupportedSets).toEqual([])
+  })
+
+  it('does not flag supported sets', () => {
+    const result = validateTeamGcsimSupport([
+      makeChar('Bennett', 'TheCatch', [
+        { setKey: 'NoblesseOblige', slotKey: 'flower' },
+        { setKey: 'NoblesseOblige', slotKey: 'plume' },
+        { setKey: 'NoblesseOblige', slotKey: 'sands' },
+        { setKey: 'NoblesseOblige', slotKey: 'goblet' },
+      ]),
+    ])
+    const v = result.get('Bennett')!
+    expect(v.unsupportedSets).toEqual([])
+  })
+
+  it('flags multiple unsupported sets per character', () => {
+    const result = validateTeamGcsimSupport([
+      makeChar('Bennett', 'TheCatch', [
+        { setKey: 'ADayCarvedFromRisingWinds', slotKey: 'flower' },
+        { setKey: 'ADayCarvedFromRisingWinds', slotKey: 'plume' },
+        { setKey: 'AubadeOfMorningstarAndMoon', slotKey: 'sands' },
+        { setKey: 'AubadeOfMorningstarAndMoon', slotKey: 'goblet' },
+      ]),
+    ])
+    const v = result.get('Bennett')!
+    expect(v.unsupportedSets.sort()).toEqual([
+      'ADayCarvedFromRisingWinds',
+      'AubadeOfMorningstarAndMoon',
+    ])
   })
 })

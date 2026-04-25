@@ -6,8 +6,28 @@ import type {
   DpsSegment,
   DpsStatMode,
 } from '@/domain/simulation/types'
-import { elemIconUrl, formatCharName } from '@/shared/ui/action-icons'
+import omniRaw from '@/shared/icons/omni.svg?raw'
+import { elemIconUrl, formatCharName, svgUrl } from '@/shared/ui/action-icons'
 import { getElementColor, getLunarGradient, getReactionColor } from '@/shared/ui/theme'
+
+const OMNI_ICON = svgUrl(omniRaw)
+
+/**
+ * "Standalone reaction" sources are gcsim source keys that ARE the reaction itself
+ * (e.g. "Hyperbloom", "Bloom", "Shattered", "Lunarcharged") rather than an ability
+ * that triggered one ("Skill (overload)") or a character ability with lunar damage
+ * (Skirk's "Frost Sky Crash" mapped via DIRECT_LUNAR_SOURCES). These have no character
+ * ability to attribute to, so the legend shows only element icons + reaction-coloured name.
+ *
+ * Discrimination is by source name vs reaction: Skirk's "Frost Sky Crash" → reaction is
+ * 'lunarbloom' (set via DIRECT_LUNAR_SOURCES override) but the name doesn't match → keep
+ * the talent icon. A bare "Lunarcharged" source name → name matches reaction → no icon.
+ */
+function isStandaloneReaction(seg: DpsSegment): boolean {
+  if (!seg.reaction) return false
+  return seg.sourceName.toLowerCase().replace(/[-\s]/g, '') === seg.reaction
+}
+
 import { computeBreakdownMultiplier } from './breakdown-multiplier'
 import { getDamageElement, getReactionElements } from './dps-breakdown/element-tables'
 import {
@@ -32,17 +52,20 @@ interface DpsBreakdownProps {
 }
 
 function AbilityIcon({
-  sourceName,
+  seg,
   charKey,
   talentIcons,
 }: {
-  sourceName: string
+  seg: DpsSegment
   charKey: string
   talentIcons?: DpsBreakdownProps['talentIcons']
 }) {
+  // Standalone reactions (Hyperbloom, Burgeon, Shattered, etc.) — no source ability
+  if (isStandaloneReaction(seg)) return null
+
   const icons = talentIcons?.[charKey]
   if (!icons) return null
-  const type = inferAbilityType(sourceName)
+  const type = inferAbilityType(seg.sourceName)
   const src = type === 'normal' ? icons.normal : type === 'burst' ? icons.burst : icons.skill
   if (!src) return null
   return (
@@ -60,6 +83,9 @@ function ElementIcons({ elements }: { elements: string[] }) {
   return (
     <>
       {elements.map((el, i) => {
+        if (el === 'omni') {
+          return <img key={i} src={OMNI_ICON} alt="omni" class="elem-icon" />
+        }
         const src = elemIconUrl(el)
         if (!src) return null
         return <img key={i} src={src} alt={el} class="elem-icon" />
@@ -69,12 +95,13 @@ function ElementIcons({ elements }: { elements: string[] }) {
 }
 
 function getSegBackground(seg: DpsSegment): string {
+  if (seg.reaction === 'shattered') return getElementColor('physical')
   if (seg.reaction) {
     if (seg.reaction === 'swirl') return getElementColor(getDamageElement(seg))
-    if (seg.isLunar) return getLunarGradient(seg.reaction!)
+    if (seg.isLunar) return getLunarGradient(seg.reaction)
     return getReactionColor(seg.reaction)
   }
-  return getElementColor(seg.element)
+  return getElementColor(seg.damageElement) // omni → white, physical → grey, else element
 }
 
 type HoverState = {
@@ -252,7 +279,9 @@ export function DpsBreakdown({
                     (hover.segIndex === i || hover.damageElement === getDamageElement(seg))
                   const reactionElems = seg.reaction
                     ? getReactionElements(seg.reaction, seg.element)
-                    : [seg.element]
+                    : seg.damageElement === 'omni'
+                      ? ['omni']
+                      : [seg.damageElement]
 
                   return (
                     <span
@@ -262,7 +291,7 @@ export function DpsBreakdown({
                       onMouseLeave={() => setHover(null)}
                     >
                       <AbilityIcon
-                        sourceName={seg.sourceName}
+                        seg={seg}
                         charKey={entry.characterKey}
                         talentIcons={talentIcons}
                       />
@@ -272,6 +301,10 @@ export function DpsBreakdown({
                           class="lunar-reaction"
                           style={{ backgroundImage: getLunarGradient(seg.reaction!) }}
                         >
+                          {capitalizeFirst(seg.sourceName)}
+                        </span>
+                      ) : seg.reaction === 'shattered' ? (
+                        <span style={{ color: getElementColor('physical') }}>
                           {capitalizeFirst(seg.sourceName)}
                         </span>
                       ) : seg.reaction ? (
@@ -287,7 +320,7 @@ export function DpsBreakdown({
                           {capitalizeFirst(seg.sourceName)}
                         </span>
                       ) : (
-                        <span style={{ color: getElementColor(seg.element) }}>
+                        <span style={{ color: getElementColor(seg.damageElement) }}>
                           {seg.sourceName}
                         </span>
                       )}{' '}

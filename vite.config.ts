@@ -1,13 +1,22 @@
 import preact from '@preact/preset-vite'
 import { resolve } from 'path'
 import { defineConfig } from 'vite'
+import svgr from 'vite-plugin-svgr'
 
 // Note: the production build is driven by scripts/build-extension.ts, which
 // runs one Vite build per entry so Chrome extension bundles stay self-contained
 // (no shared chunk imports). This config is used for `vite build --watch` and
 // vitest.
 export default defineConfig({
-  plugins: [preact()],
+  plugins: [
+    svgr({
+      include: '**/*.svg?react',
+      svgrOptions: {
+        jsxRuntime: 'automatic',
+      },
+    }),
+    preact(),
+  ],
   resolve: {
     alias: { '@': resolve(__dirname, 'src') },
   },

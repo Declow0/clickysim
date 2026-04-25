@@ -29,7 +29,7 @@
 ## Installation
 
 ### Build from source
-Prerequisites: Node.js 20+, Go 1.21+, Git.
+Prerequisites: Node.js 20+, Go 1.25+, Git.
 
 Clone or download this repository, then:
 

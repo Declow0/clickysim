@@ -45,11 +45,7 @@ const RULES: Rule[] = [
     pattern: /dangerouslySetInnerHTML/,
     message: 'dangerouslySetInnerHTML is an XSS sink in Preact/React. Use children/text.',
   },
-  {
-    id: 'eval',
-    pattern: /(?:^|[^.\w])eval\s*\(/,
-    message: 'eval() executes arbitrary code (RCE risk). Refactor to data-driven logic.',
-  },
+  // eval() is covered by Biome's noGlobalEval (recommended, enabled).
   {
     id: 'newFunction',
     pattern: /new\s+Function\s*\(/,

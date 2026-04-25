@@ -1236,7 +1236,151 @@ const CHAR_PARAM_OVERRIDES: Record<string, Record<string, CharParamDef[]>> = {
   console.log(`  -> ${Object.keys(CHAR_PARAM_OVERRIDES).length} characters with action overrides`)
 }
 
-console.log('\nDone! All 18 files written to src/data/')
+// ── 19. char-elements.ts ───────────────────────────────────────────────────
+
+console.log('\n[19/19] Extracting character elements...')
+
+interface CharStatsEntry {
+  key: string
+  element: string
+}
+
+const charElementsMap: Record<string, string> = {}
+for (const charKey of Object.keys(charStatsMap)) {
+  const entry = charStatsMap[charKey] as CharStatsEntry
+  // skip Traveler base (no element); only emit element-specific Traveler variants
+  if (charKey === 'Traveler') continue
+  charElementsMap[charKey] = entry.element
+}
+
+// Add Traveler variants (TravelerAnemo, TravelerGeo, ...) from canonical names
+for (const elem of ['anemo', 'geo', 'electro', 'dendro', 'hydro', 'pyro']) {
+  const variantKey = `Traveler${elem.charAt(0).toUpperCase()}${elem.slice(1)}`
+  charElementsMap[variantKey] = elem
+}
+
+{
+  const lines = [
+    HEADER,
+    "import type { ElementKey } from '@/domain/team'\n",
+    '/** Character key → Element mapping. Auto-generated from GO data. */',
+    'export const CHAR_ELEMENTS: Record<string, ElementKey> = ',
+    JSON.stringify(charElementsMap, null, 2) + ' as Record<string, ElementKey>',
+    '\n',
+    'export function getCharElement(charKey: string): ElementKey {',
+    "  return CHAR_ELEMENTS[charKey] ?? 'pyro'",
+    '}',
+    '\n',
+  ]
+  write(join(OUT_DIR, 'char-elements.ts'), lines.join('\n'))
+}
+
+console.log(`  -> ${Object.keys(charElementsMap).length} character elements`)
+
+// ── 20. physical-abilities.ts ──────────────────────────────────────────────
+
+console.log('\n[20/20] Extracting physical-damage abilities from gcsim sources...')
+
+const GCSIM_CHAR_DIR = resolve(VENDOR, 'gcsim/internal/characters')
+
+function extractAbilConstMap(src: string): Map<string, string> {
+  const map = new Map<string, string>()
+  const constRe = /\b([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*"([^"]*)"/g
+  let m: RegExpExecArray | null
+  while ((m = constRe.exec(src)) !== null) {
+    map.set(m[1]!, m[2]!)
+  }
+  return map
+}
+
+function findAttackInfoBlocks(src: string): string[] {
+  const blocks: string[] = []
+  const startRe = /AttackInfo\s*\{/g
+  let m: RegExpExecArray | null
+  while ((m = startRe.exec(src)) !== null) {
+    let depth = 1
+    let i = m.index + m[0].length
+    const startInner = i
+    while (i < src.length && depth > 0) {
+      const c = src[i]
+      if (c === '{') depth++
+      else if (c === '}') depth--
+      i++
+    }
+    if (depth === 0) {
+      blocks.push(src.slice(startInner, i - 1)) // exclude the closing '}'
+    }
+  }
+  return blocks
+}
+
+function findPhysicalAbilitiesInSrc(src: string, constMap: Map<string, string>): Set<string> {
+  const result = new Set<string>()
+  for (const block of findAttackInfoBlocks(src)) {
+    if (!/Element:\s*attributes\.Physical\b/.test(block)) continue
+    const abilMatch = block.match(/Abil:\s*(?:"([^"]+)"|([A-Za-z_]\w*)\s*[,\n}])/)
+    if (!abilMatch) continue
+    const abilLiteral = abilMatch[1]
+    const abilIdent = abilMatch[2]
+    const abilValue = abilLiteral ?? (abilIdent ? constMap.get(abilIdent) : undefined)
+    if (abilValue) result.add(abilValue)
+  }
+  return result
+}
+
+const physicalMap: Record<string, string[]> = {}
+
+if (existsSync(GCSIM_CHAR_DIR)) {
+  for (const charDir of readdirSync(GCSIM_CHAR_DIR)) {
+    const charPath = join(GCSIM_CHAR_DIR, charDir)
+    const entries = readdirSync(charPath, { withFileTypes: true })
+    const goFiles = entries.filter((e) => e.isFile() && e.name.endsWith('.go'))
+    if (goFiles.length === 0) continue
+
+    // Pass 1: collect all string consts across this character's files
+    const allConsts = new Map<string, string>()
+    const allSrcs: string[] = []
+    for (const f of goFiles) {
+      const src = readFileSync(join(charPath, f.name), 'utf-8')
+      for (const [k, v] of extractAbilConstMap(src)) allConsts.set(k, v)
+      allSrcs.push(src)
+    }
+
+    // Pass 2: scan AttackInfo blocks for physical abilities
+    const charAbilities = new Set<string>()
+    for (const src of allSrcs) {
+      for (const a of findPhysicalAbilitiesInSrc(src, allConsts)) {
+        charAbilities.add(a)
+      }
+    }
+
+    if (charAbilities.size > 0) {
+      physicalMap[charDir] = Array.from(charAbilities).sort()
+    }
+  }
+}
+
+{
+  const lines = [
+    HEADER,
+    '/** gcsim character key → set of ability names (Abil string) that emit physical damage. */',
+    'export const PHYSICAL_ABILITIES: Record<string, ReadonlySet<string>> = {',
+  ]
+  for (const [charKey, abilities] of Object.entries(physicalMap).sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    const abilList = abilities
+      .map((a) => `'${a.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`)
+      .join(', ')
+    lines.push(`  ${charKey}: new Set([${abilList}]),`)
+  }
+  lines.push('}', '')
+  write(join(OUT_DIR, 'physical-abilities.ts'), lines.join('\n'))
+}
+
+console.log(`  -> ${Object.keys(physicalMap).length} characters with physical abilities`)
+
+console.log('\nDone! All 20 files written to src/data/')
 
 console.log('\n[extract-data] running i18n extractor...')
 execSync('npx tsx scripts/extract-i18n.ts', { stdio: 'inherit' })

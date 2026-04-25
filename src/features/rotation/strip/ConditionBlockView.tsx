@@ -1,6 +1,6 @@
 import type { VNode } from 'preact'
+import { getCharElement } from '@/data/char-elements'
 import type { ConditionBlock, RotationEntry } from '@/domain/rotation'
-import { getCharElement } from '@/features/team/char-elements'
 import { formatCharName } from '@/shared/ui/action-icons'
 import { Icon } from '@/shared/ui/Icon'
 import { getElementColor } from '@/shared/ui/theme'

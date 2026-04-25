@@ -3,6 +3,12 @@ import { computeModePctDiff } from '@/domain/simulation/stats'
 import type { DpsBreakdownEntry, DpsMetric, DpsScope, DpsStatMode } from '@/domain/simulation/types'
 import { DpsBreakdown } from '@/features/simulation/DpsBreakdown'
 import { StatsPanel } from '@/features/simulation/StatsPanel'
+import { useTranslation } from '@/infrastructure/i18n/useTranslation'
+import omniRaw from '@/shared/icons/omni.svg?raw'
+import { svgUrl } from '@/shared/ui/action-icons'
+import { Icon } from '@/shared/ui/Icon'
+
+const OMNI_ICON = svgUrl(omniRaw)
 
 interface SimulationResultsProps {
   breakdown: DpsBreakdownEntry[]
@@ -34,6 +40,7 @@ export function SimulationResults({
   talentIcons,
 }: SimulationResultsProps) {
   const scopeStats = dpsScope === 'sim' ? totalStats : rotStats
+  const { t } = useTranslation()
 
   return (
     <div class="rot-detail">
@@ -113,6 +120,20 @@ export function SimulationResults({
               )
             })}
           </div>
+
+          {breakdown.length > 0 && (
+            <button type="button" class="breakdown-info" aria-label="Omni info" tabIndex={0}>
+              <Icon name="info" size={14} />
+              <span class="breakdown-info-tip" role="tooltip">
+                <img src={OMNI_ICON} alt="" class="breakdown-info-tip-icon" />
+                <span>
+                  <strong>Omni</strong>
+                  {' — '}
+                  {t('ui.omniTooltip')}
+                </span>
+              </span>
+            </button>
+          )}
         </div>
 
         <DpsBreakdown

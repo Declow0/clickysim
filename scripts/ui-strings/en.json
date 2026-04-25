@@ -14,5 +14,7 @@
   "clickActionsBelowToBuildSequence": "Click actions below to build sequence",
   "cancel": "Cancel",
   "save": "Save",
-  "selectCharacterAndAddActions": "Select a character and add actions"
+  "selectCharacterAndAddActions": "Select a character and add actions",
+  "simWarnings_unsupportedSet": "Artifact set \"{{set}}\" is not supported by gcsim — set bonuses will not apply",
+  "omniTooltip": "damage type depends on hero's weapon infusion"
 }

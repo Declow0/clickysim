@@ -67,7 +67,8 @@ export interface CharWarning {
 
 export interface DpsSegment {
   sourceName: string
-  element: string
+  element: string // character's element (unchanged)
+  damageElement: string // actual damage element: element | 'physical' | 'omni'
   reaction: string | null
   dps: number
   dpsMin: number

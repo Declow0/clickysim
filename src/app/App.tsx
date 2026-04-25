@@ -4,7 +4,7 @@ import { DEFAULT_ENEMY_CONFIG, DEFAULT_SIM_OPTIONS, findFirstStep } from '@/doma
 import { charKeyToGcsim, generateFullConfig } from '@/domain/simulation/config-generator'
 import type { GcsimValidation } from '@/domain/simulation/gcsim-support'
 import { validateTeamGcsimSupport } from '@/domain/simulation/gcsim-support'
-import type { DpsMetric, DpsScope, DpsStatMode } from '@/domain/simulation/types'
+import type { CharWarning, DpsMetric, DpsScope, DpsStatMode } from '@/domain/simulation/types'
 import { PresetModal } from '@/features/rotation/PresetModal'
 import { RotationEditor } from '@/features/rotation/RotationEditor'
 import { usePresets } from '@/features/rotation/usePresets'
@@ -17,6 +17,7 @@ import { CharacterPanel } from '@/features/team/CharacterPanel'
 import type { GOReader } from '@/features/team/go-reader'
 import { useTeamLoader } from '@/features/team/useTeamLoader'
 import { useTranslation } from '@/infrastructure/i18n/useTranslation'
+import { formatCharName } from '@/shared/ui/action-icons'
 import { ErrorBoundary } from '@/shared/ui/ErrorBoundary'
 import { CardHeader } from './CardHeader'
 import { SimulateButtons } from './SimulateButtons'
@@ -72,8 +73,28 @@ export function App({ reader }: AppProps) {
   }, [team.teamData])
 
   const hasGcsimIssues = [...gcsimValidation.values()].some(
-    (v) => !v.characterSupported || !v.weaponSupported,
+    (v) => !v.characterSupported || !v.weaponSupported || v.unsupportedSets.length > 0,
   )
+
+  const unsupportedSetWarnings = useMemo(() => {
+    if (!team.teamData) return []
+    const warnings: CharWarning[] = []
+    for (const char of team.teamData.characters) {
+      const validation = gcsimValidation.get(char.key)
+      if (!validation) continue
+      for (const setKey of validation.unsupportedSets) {
+        const rawName = t(`artifactSets.${setKey}`)
+        const translatedSetName =
+          rawName && rawName !== `artifactSets.${setKey}` ? rawName : formatCharName(setKey)
+        warnings.push({
+          charKey: char.key,
+          type: 'unsupported_set',
+          label: t('ui.simWarnings_unsupportedSet', { set: translatedSetName }),
+        })
+      }
+    }
+    return warnings
+  }, [team.teamData, gcsimValidation, t])
 
   // Re-read enemy config from GO whenever team data changes (initial load + refresh)
   useEffect(() => {
@@ -257,9 +278,9 @@ export function App({ reader }: AppProps) {
           </div>
         )}
 
-        {sim.simWarnings.length > 0 && (
+        {(sim.simWarnings.length > 0 || unsupportedSetWarnings.length > 0) && (
           <SimWarnings
-            warnings={sim.simWarnings}
+            warnings={[...unsupportedSetWarnings, ...sim.simWarnings]}
             characters={team.teamData.characters}
             avatarUrls={team.avatarUrls}
           />

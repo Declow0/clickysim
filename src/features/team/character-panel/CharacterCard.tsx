@@ -4,7 +4,8 @@ import { getWeaponParamDefs } from '@/domain/rotation'
 import type { GcsimValidation } from '@/domain/simulation/gcsim-support'
 import type { TeamCharacterData } from '@/domain/team'
 import { useTranslation } from '@/infrastructure/i18n/useTranslation'
-import { formatCharName, GEAR_PATH, STAT_DISPLAY, statIconUrl } from '@/shared/ui/action-icons'
+import { formatCharName, STAT_DISPLAY, statIconUrl } from '@/shared/ui/action-icons'
+import { Icon } from '@/shared/ui/Icon'
 import { getElementColor } from '@/shared/ui/theme'
 import { WeaponParamsPopover } from '../WeaponParamsPopover'
 import { getSetRarityClass } from './set-rarity'
@@ -125,9 +126,7 @@ export function CharacterCard({
             aria-label={`Weapon parameters for ${displayWeaponName}`}
             aria-expanded={showWeaponPopover}
           >
-            <svg viewBox="0 0 24 24" width="12" height="12">
-              <path d={GEAR_PATH} fill="currentColor" />
-            </svg>
+            <Icon name="gear" size={12} />
           </button>
         )}
         {showWeaponPopover && (
@@ -149,8 +148,12 @@ export function CharacterCard({
           sets.map((s) => {
             const setId = GO_SET_KEY_TO_ID[s.setKey]
             const iconUrl = setId ? setIcons[setId] : undefined
+            const isUnsupported = gcsimStatus?.unsupportedSets?.includes(s.setKey) ?? false
             return (
-              <div class="artifact-set" key={s.setKey}>
+              <div
+                class={`artifact-set${isUnsupported ? ' set-chip-unsupported' : ''}`}
+                key={s.setKey}
+              >
                 <div class={`artifact-set-icon-wrap ${getSetRarityClass(s.setKey)}`}>
                   {iconUrl ? (
                     <img src={iconUrl} alt={s.setKey} class="artifact-set-icon" />

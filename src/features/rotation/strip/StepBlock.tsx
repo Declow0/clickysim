@@ -1,6 +1,6 @@
+import { getCharElement } from '@/data/char-elements'
 import type { RotationEntry, RotationStep } from '@/domain/rotation'
 import { getActionParamDefs, isConditionBlock } from '@/domain/rotation'
-import { getCharElement } from '@/features/team/char-elements'
 import {
   ACTION_DISPLAY,
   ACTION_LABELS,

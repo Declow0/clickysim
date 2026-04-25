@@ -67,10 +67,6 @@ describe('parseSourceKey', () => {
     expect(parseSourceKey('Skill (overload)').reaction).toBe('overloaded')
   })
 
-  it('normalizes electro-charged → electrocharged', () => {
-    expect(parseSourceKey('Attack (electro-charged)').reaction).toBe('electrocharged')
-  })
-
   it('handles melt', () => {
     const r = parseSourceKey('Burning Shadowhunt Shell (melt)')
     expect(r).toEqual({ name: 'Burning Shadowhunt Shell', reaction: 'melt' })
@@ -162,8 +158,12 @@ describe('parseSourceKey', () => {
   })
 
   describe('standalone reaction names', () => {
-    it('treats "Overload" as a standalone reaction (normalized to overloaded)', () => {
-      expect(parseSourceKey('Overload')).toEqual({ name: 'Overload', reaction: 'overloaded' })
+    it('normalizes verb-form "Overload" to participle "Overloaded" (display + reaction key)', () => {
+      expect(parseSourceKey('Overload')).toEqual({ name: 'Overloaded', reaction: 'overloaded' })
+    })
+
+    it('normalizes verb-form "Shatter" to participle "Shattered" (gcsim emits shatter)', () => {
+      expect(parseSourceKey('Shatter')).toEqual({ name: 'Shattered', reaction: 'shattered' })
     })
 
     it('treats "Hyperbloom" as a standalone reaction', () => {
@@ -172,6 +172,10 @@ describe('parseSourceKey', () => {
 
     it('treats "Burgeon" as a standalone reaction', () => {
       expect(parseSourceKey('Burgeon')).toEqual({ name: 'Burgeon', reaction: 'burgeon' })
+    })
+
+    it('handles tag-form "(shatter)" — alias normalizes to "shattered" reaction', () => {
+      expect(parseSourceKey('Skill (shatter)').reaction).toBe('shattered')
     })
   })
 
@@ -236,6 +240,7 @@ describe('adaptGcsimResult', () => {
     const result = adaptGcsimResult(GCSIM_STATS_2, TEAM_2)
     const kazuha = result.find((e) => e.characterKey === 'KaedeharaKazuha')!
     expect(kazuha.segments.every((s) => s.element === 'anemo')).toBe(true)
+    expect(kazuha.segments.every((s) => s.damageElement === 'anemo')).toBe(true) // skill family, char.element
     const xiangling = result.find((e) => e.characterKey === 'Xiangling')!
     expect(xiangling.segments.every((s) => s.element === 'pyro')).toBe(true)
   })
@@ -316,6 +321,140 @@ describe('adaptGcsimResult', () => {
     const wrapped = { stats: GCSIM_STATS_2 }
     const result = adaptGcsimResult(wrapped, TEAM_2)
     expect(result).toHaveLength(2)
+  })
+
+  it('claymore Normal Attack segment has damageElement="omni"', () => {
+    const eulaTeam: TeamCharacterData[] = [
+      {
+        key: 'Eula',
+        element: 'cryo',
+        rarity: 5,
+        level: 90,
+        constellation: 0,
+        ascension: 6,
+        talent: { auto: 9, skill: 9, burst: 9 },
+        weapon: { key: 'SongOfBrokenPines', level: 90, ascension: 6, refinement: 1 },
+        artifacts: [],
+        avatarUrl: '',
+      },
+    ]
+    const result = adaptGcsimResult(
+      {
+        character_dps: [{ mean: 1000 }],
+        source_dps: [{ sources: { 'Normal 0': { mean: 1000 } } }],
+      },
+      eulaTeam,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('omni')
+  })
+
+  it('bow Normal Attack segment has damageElement="physical"', () => {
+    const tighnariTeam: TeamCharacterData[] = [
+      {
+        key: 'Tighnari',
+        element: 'dendro',
+        rarity: 5,
+        level: 90,
+        constellation: 0,
+        ascension: 6,
+        talent: { auto: 9, skill: 9, burst: 9 },
+        weapon: { key: 'HuntersPath', level: 90, ascension: 6, refinement: 1 },
+        artifacts: [],
+        avatarUrl: '',
+      },
+    ]
+    const result = adaptGcsimResult(
+      {
+        character_dps: [{ mean: 1000 }],
+        source_dps: [{ sources: { 'Normal 0': { mean: 1000 } } }],
+      },
+      tighnariTeam,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('physical')
+  })
+
+  it('bow Aim segment has damageElement=char.element', () => {
+    const tighnariTeam: TeamCharacterData[] = [
+      {
+        key: 'Tighnari',
+        element: 'dendro',
+        rarity: 5,
+        level: 90,
+        constellation: 0,
+        ascension: 6,
+        talent: { auto: 9, skill: 9, burst: 9 },
+        weapon: { key: 'HuntersPath', level: 90, ascension: 6, refinement: 1 },
+        artifacts: [],
+        avatarUrl: '',
+      },
+    ]
+    const result = adaptGcsimResult(
+      { character_dps: [{ mean: 1000 }], source_dps: [{ sources: { 'Aim 0': { mean: 1000 } } }] },
+      tighnariTeam,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('dendro')
+  })
+
+  it('catalyst Normal Attack segment has damageElement=char.element', () => {
+    const monaTeam: TeamCharacterData[] = [
+      {
+        key: 'Mona',
+        element: 'hydro',
+        rarity: 5,
+        level: 90,
+        constellation: 0,
+        ascension: 6,
+        talent: { auto: 9, skill: 9, burst: 9 },
+        weapon: { key: 'TulaytullahsRemembrance', level: 90, ascension: 6, refinement: 1 },
+        artifacts: [],
+        avatarUrl: '',
+      },
+    ]
+    const result = adaptGcsimResult(
+      {
+        character_dps: [{ mean: 1000 }],
+        source_dps: [{ sources: { 'Normal 0': { mean: 1000 } } }],
+      },
+      monaTeam,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('hydro')
+  })
+
+  it('shattered reaction segment has damageElement="physical"', () => {
+    const team = [makeChar('Test', 'cryo')]
+    const result = adaptGcsimResult(
+      {
+        character_dps: [{ mean: 1000 }],
+        source_dps: [{ sources: { 'Skill (shattered)': { mean: 1000 } } }],
+      },
+      team,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('physical')
+  })
+
+  it('eula burst Glacial Illumination (Lightfall) has damageElement="physical" (with real PHYSICAL_ABILITIES)', () => {
+    const eulaTeam = [
+      {
+        key: 'Eula',
+        element: 'cryo' as const,
+        rarity: 5,
+        level: 90,
+        constellation: 0,
+        ascension: 6,
+        talent: { auto: 9, skill: 9, burst: 9 },
+        weapon: { key: 'SongOfBrokenPines', level: 90, ascension: 6, refinement: 1 },
+        artifacts: [],
+        avatarUrl: '',
+      },
+    ]
+    const result = adaptGcsimResult(
+      {
+        character_dps: [{ mean: 1000 }],
+        source_dps: [{ sources: { 'Glacial Illumination (Lightfall)': { mean: 1000 } } }],
+      },
+      eulaTeam,
+    )
+    expect(result[0]!.segments[0]!.damageElement).toBe('physical')
   })
 })
 

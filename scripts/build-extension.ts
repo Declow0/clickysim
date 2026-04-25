@@ -2,6 +2,7 @@ import { build } from 'vite'
 import { resolve, dirname } from 'path'
 import { fileURLToPath } from 'url'
 import preact from '@preact/preset-vite'
+import svgr from 'vite-plugin-svgr'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -22,7 +23,13 @@ async function main() {
     await build({
       root: ROOT,
       configFile: false,
-      plugins: [preact()],
+      plugins: [
+        svgr({
+          include: '**/*.svg?react',
+          svgrOptions: { jsxRuntime: 'automatic' },
+        }),
+        preact(),
+      ],
       resolve: { alias: { '@': resolve(ROOT, 'src') } },
       esbuild: { drop: ['console', 'debugger'] },
       publicDir: i === 0 ? resolve(ROOT, 'public') : false,

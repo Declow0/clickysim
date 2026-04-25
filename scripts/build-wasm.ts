@@ -33,13 +33,10 @@ function requireGo(): string {
 }
 
 function copyWasmExec(goRoot: string): void {
-  const candidates = [
-    join(goRoot, 'lib/wasm/wasm_exec.js'), // Go 1.24+
-    join(goRoot, 'misc/wasm/wasm_exec.js'), // Go 1.20–1.23
-  ]
-  const src = candidates.find(existsSync)
-  if (!src) {
-    console.error(`ERROR: wasm_exec.js not found in ${goRoot} (lib/wasm or misc/wasm)`)
+  const src = join(goRoot, 'lib/wasm/wasm_exec.js') // Go 1.24+
+  if (!existsSync(src)) {
+    console.error(`ERROR: wasm_exec.js not found at ${src}`)
+    console.error('This project requires Go 1.25+ (gcsim go.mod declares go 1.25.0).')
     process.exit(1)
   }
   copyFileSync(src, outWasmExec)

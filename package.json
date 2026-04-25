@@ -9,16 +9,14 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "lint": "tsc --noEmit && biome check src/ && stylelint \"src/**/*.css\" && tsx scripts/lint-security.ts",
-    "lint:fix": "tsc --noEmit && biome check --write src/ && stylelint --fix \"src/**/*.css\" && tsx scripts/lint-security.ts",
-    "lint:security": "tsx scripts/lint-security.ts",
+    "lint": "tsx scripts/lint.ts",
+    "lint:fix": "tsx scripts/lint.ts --fix",
     "knip": "knip",
     "format": "biome format --write src/",
     "extract-data": "tsx scripts/extract-go-data.ts",
     "generate-icons": "tsx scripts/generate-extension-icons.ts",
     "build-wasm": "tsx scripts/build-wasm.ts",
-    "production": "bash scripts/production.sh",
-    "production:win": "scripts\\production.bat"
+    "production": "tsx scripts/production.ts"
   },
   "dependencies": {
     "i18next": "^25.10.10",
@@ -38,6 +36,7 @@
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",
     "vite": "^8.0.8",
+    "vite-plugin-svgr": "^5.2.0",
     "vitest": "^4.1.4"
   }
 }

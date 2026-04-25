@@ -10,8 +10,12 @@
  */
 
 import { DIRECT_LUNAR_SOURCES } from '@/data/direct-lunar-sources'
+import { PHYSICAL_ABILITIES } from '@/data/physical-abilities'
+import { weaponStats } from '@/data/weapon-stats'
 import { charKeyToGcsim } from '../rotation'
 import type { TeamCharacterData } from '../team'
+import { inferActionCategory } from './action-category'
+import { type DamageElement, resolveDamageElement } from './damage-element'
 import type { DpsBreakdownEntry, DpsSegment, GcsimRawResult } from './types'
 
 const LUNAR_REACTIONS = new Set(['lunarcharged', 'lunarbloom', 'lunarcrystallize'])
@@ -25,12 +29,14 @@ function toOneBased(name: string): string {
   return name.replace(/ (\d+)(?=$| \()/, (_, n) => ` ${parseInt(n, 10) + 1}`)
 }
 
+// gcsim emits some reactions in verb form (overload, shatter); we normalize to the
+// participle form used elsewhere (overloaded, shattered).
 const REACTION_ALIASES: Record<string, string> = {
   overload: 'overloaded',
-  'electro-charged': 'electrocharged',
+  shatter: 'shattered',
 }
 
-// Known reaction tags from gcsim
+// Known reaction tags from gcsim (both verb and participle forms accepted)
 const KNOWN_REACTIONS = new Set([
   'melt',
   'vaporize',
@@ -40,9 +46,9 @@ const KNOWN_REACTIONS = new Set([
   'overload',
   'superconduct',
   'electrocharged',
-  'electro-charged',
   'swirl',
   'shattered',
+  'shatter',
   'burning',
   'bloom',
   'hyperbloom',
@@ -93,7 +99,13 @@ export function parseSourceKey(key: string): {
     const lowerName = trimmed.toLowerCase()
     const normalized = REACTION_ALIASES[lowerName] ?? lowerName
     if (KNOWN_REACTIONS.has(normalized)) {
-      return { name: trimmed, reaction: normalized }
+      // When gcsim emitted a verb-form alias (Overload, Shatter), display the canonical
+      // participle form (Overloaded, Shattered) to match the rest of the codebase.
+      const displayName =
+        normalized !== lowerName
+          ? normalized.charAt(0).toUpperCase() + normalized.slice(1)
+          : trimmed
+      return { name: displayName, reaction: normalized }
     }
     return { name: toOneBased(trimmed), reaction: null }
   }
@@ -163,14 +175,35 @@ export function adaptGcsimResult(
       for (const [sourceKey, stat] of Object.entries(sourceData)) {
         if (!stat || stat.mean <= 0) continue
 
-        const { name, reaction, damageElement } = parseSourceKey(sourceKey)
+        const { name, reaction, damageElement: parsedElem } = parseSourceKey(sourceKey)
         const directLunarType = DIRECT_LUNAR_SOURCES[charKeyToGcsim(char.key)]?.[name]
         const isLunar =
           directLunarType !== undefined || (reaction !== null && LUNAR_REACTIONS.has(reaction))
 
+        // Compute damageElement from category + weapon type rules
+        const category = inferActionCategory(name)
+        const weaponType = weaponStats[char.weapon.key]?.weaponType ?? 'sword'
+        const gcsimCharKey = charKeyToGcsim(char.key)
+
+        let damageElement: DamageElement = parsedElem ? (parsedElem as DamageElement) : char.element
+        if (!parsedElem) {
+          const resolved = resolveDamageElement({
+            reaction,
+            category,
+            weaponType,
+            charKey: gcsimCharKey,
+            charElement: char.element,
+            sourceName: name,
+            physicalAbilities: PHYSICAL_ABILITIES,
+          })
+          if (resolved) damageElement = resolved
+        }
+
         segments.push({
           sourceName: name,
-          element: damageElement ?? char.element,
+          element:
+            damageElement === 'physical' || damageElement === 'omni' ? char.element : damageElement,
+          damageElement,
           reaction: directLunarType ?? reaction,
           dps: stat.mean,
           dpsMin: stat.min ?? stat.mean,

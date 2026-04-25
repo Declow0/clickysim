@@ -21,6 +21,7 @@ const colors = {
   geo: '#f8ba4e',
   dendro: '#a5c83b',
   physical: '#aaaaaa',
+  omni: '#ffffff',
   vaporize: '#ffcb65',
   melt: '#ffcb65',
   spread: '#3bc8a7',
@@ -29,7 +30,6 @@ const colors = {
   superconduct: '#b7b1ff',
   electrocharged: '#e299fd',
   lunarcharged: '#ecb8ff',
-  shattered: '#98fffd',
   swirl: '#66ffcb',
   burning: '#bf2818',
   crystallize: '#f8ba4e',
@@ -52,6 +52,8 @@ const elementColors: Record<string, string> = {
   anemo: colors.anemo,
   geo: colors.geo,
   dendro: colors.dendro,
+  physical: colors.physical,
+  omni: colors.omni,
 }
 
 export function getElementColor(element: string): string {
@@ -67,7 +69,7 @@ const reactionColors: Record<string, string> = {
   superconduct: colors.superconduct,
   electrocharged: colors.electrocharged,
   lunarcharged: colors.lunarcharged,
-  shattered: colors.shattered,
+  shattered: colors.physical,
   swirl: colors.swirl,
   burning: colors.burning,
   crystallize: colors.crystallize,

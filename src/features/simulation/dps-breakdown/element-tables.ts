@@ -6,34 +6,9 @@
 
 import type { DpsSegment } from '@/domain/simulation/types'
 
-/** Returns the element that actually deals damage (transformative reactions override) */
+/** Returns the element that actually deals damage. Pre-computed by result-adapter. */
 export function getDamageElement(seg: DpsSegment): string {
-  if (!seg.reaction) return seg.element
-  switch (seg.reaction) {
-    case 'overloaded':
-      return 'pyro'
-    case 'superconduct':
-      return 'cryo'
-    case 'electrocharged':
-      return 'electro'
-    case 'lunarcharged':
-      return 'electro'
-    case 'burning':
-      return 'pyro'
-    case 'bloom':
-      return 'dendro'
-    case 'hyperbloom':
-      return 'dendro'
-    case 'burgeon':
-      return 'dendro'
-    case 'lunarbloom':
-      return 'dendro'
-    case 'shattered':
-      return 'physical'
-    // Amplifying & additive: damage element = character's element
-    default:
-      return seg.element
-  }
+  return seg.damageElement
 }
 
 /**
@@ -76,7 +51,7 @@ export function getReactionElements(reaction: string, charElement: string): stri
     case 'lunarcrystallize':
       return charElement === 'geo' ? ['hydro', 'geo'] : ['geo', 'hydro']
     case 'shattered':
-      return ['cryo']
+      return ['physical']
     default:
       return [charElement]
   }

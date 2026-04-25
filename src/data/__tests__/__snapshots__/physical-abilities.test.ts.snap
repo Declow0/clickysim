@@ -1,0 +1,267 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`physical-abilities generated data > snapshot of all physical-ability entries 1`] = `
+{
+  "albedo": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "alhaitham": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "arlecchino": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "ayaka": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "ayato": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "bennett": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "candace": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "chasca": [
+    "Low Plunge Attack",
+    "Plunge Collision",
+  ],
+  "chevreuse": [
+    "Charge Attack",
+  ],
+  "chiori": [
+    "Low Plunge Attack",
+  ],
+  "chongyun": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "clorinde": [
+    "Charge",
+  ],
+  "cyno": [
+    "Charge Attack",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "dehya": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+    "Redmane's Blood",
+  ],
+  "diluc": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "dori": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "emilie": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "escoffier": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "eula": [
+    "Glacial Illumination (Lightfall)",
+    "High Plunge",
+    "Icetide (Lightfall)",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "fischl": [
+    "Gaze of the Deep (C1)",
+  ],
+  "flins": [
+    "Charge",
+  ],
+  "freminet": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "furina": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "gaming": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "heizou": [
+    "Windmuster Iris (Aura check)",
+  ],
+  "hutao": [
+    "Charge Attack",
+    "High Plunge",
+    "Low Plunge",
+    "Paramita (0 dmg)",
+    "Plunge Collision",
+  ],
+  "ineffa": [
+    "Charge",
+  ],
+  "itto": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "jean": [
+    "Charge",
+  ],
+  "kaeya": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "kaveh": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "kazuha": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "keqing": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "lanyan": [
+    "Swallow-Wisp Pinion Dance: Detect",
+  ],
+  "lynette": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "mavuika": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "mika": [
+    "Charge Attack",
+  ],
+  "mona": [
+    "Illusory Bubble (Break)",
+  ],
+  "mualani": [
+    "Surfing Hit",
+  ],
+  "navia": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "noelle": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "qiqi": [
+    "Fortune-Preserving Talisman (Talisman application)",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "raiden": [
+    "Charge Attack",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "razor": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "rosaria": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "shenhe": [
+    "Charge",
+  ],
+  "thoma": [
+    "Charge",
+  ],
+  "venti": [
+    "High Plunge",
+  ],
+  "xiangling": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "xiao": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "xilonen": [
+    "Charge",
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+  ],
+  "xingqiu": [
+    "Charge",
+  ],
+  "xinyan": [
+    "High Plunge",
+    "Low Plunge",
+    "Plunge Collision",
+    "Riff Revolution (Initial)",
+  ],
+  "yaoyao": [
+    "Charge",
+  ],
+  "yunjin": [
+    "Charge",
+  ],
+  "zhongli": [
+    "Charge",
+  ],
+}
+`;

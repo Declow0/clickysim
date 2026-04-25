@@ -252,3 +252,11 @@
   font-size: 11px;
   color: var(--text-disabled);
 }
+.go-ext-root .artifact-set.set-chip-unsupported {
+  outline: 1px solid var(--error);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.go-ext-root .artifact-set.set-chip-unsupported .artifact-set-label {
+  color: var(--error);
+}

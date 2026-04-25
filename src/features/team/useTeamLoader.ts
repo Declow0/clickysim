@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks'
+import { getCharElement } from '@/data/char-elements'
 import { charStats } from '@/data/char-stats'
 import { GO_SET_KEY_TO_ID } from '@/data/gcsim-sets'
 import { weaponStats } from '@/data/weapon-stats'
@@ -7,7 +8,6 @@ import { log } from '@/shared/log'
 import type { TalentIcons } from '@/shared/ui/action-icons'
 import { preloadTeamAssets } from './asset-preloader'
 import { resolveCharacterIcons, resolveSetIcon, resolveWeaponIcon } from './asset-resolver'
-import { getCharElement } from './char-elements'
 import type { GOReader } from './go-reader'
 
 function getTeamIdFromHash(): string | null {
@@ -264,15 +264,24 @@ export function useTeamLoader(reader: GOReader) {
   handleRefreshRef.current = handleRefresh
   const isLoadingAssetsRef = useRef(isLoadingAssets)
   isLoadingAssetsRef.current = isLoadingAssets
+  const assetsLoadedRef = useRef(assetsLoaded)
+  assetsLoadedRef.current = assetsLoaded
 
-  // Watch the team's GO localStorage entry for changes (build switch on a
-  // team member, enemy override tweak, etc.). Poll instead of `storage` event
-  // because GO runs in the same tab and same-tab writes don't fire `storage`.
-  // Debounce to avoid thrashing while the user is actively editing; retry in
-  // 500ms if a refresh is already running so we don't drop the latest change.
+  // Watch the team's GO localStorage entry for changes. Covers three cases:
+  //   1. user opened a brand-new (empty) team and is adding the first members
+  //      → re-detect surfaces the populated team so the Load Data button appears
+  //   2. user is editing builds / enemy / replacing members on a loaded team
+  //      → handleRefresh runs a light refresh (no preload navigation)
+  //   3. user removed the last member → setTeamData(null); polling keeps running
+  //      via the URL-hash teamId so re-adding still recovers
+  // Polling (not the `storage` event) is required because GO runs in the same
+  // tab and same-tab writes don't fire `storage`. Debounced to avoid thrashing
+  // while the user is editing.
   useEffect(() => {
-    if (!teamData || !assetsLoaded) return
-    const teamKey = `team_${teamData.teamId}`
+    const hashTeamId = getTeamIdFromHash() // 'team_<id>' or null
+    const idPart = teamData?.teamId ?? hashTeamId?.replace('team_', '') ?? null
+    if (!idPart) return
+    const teamKey = `team_${idPart}`
     let lastSig = localStorage.getItem(teamKey)
     let timerId: number | null = null
 
@@ -282,7 +291,14 @@ export function useTeamLoader(reader: GOReader) {
         timerId = window.setTimeout(maybeRefresh, 500)
         return
       }
-      handleRefreshRef.current()
+      if (assetsLoadedRef.current) {
+        handleRefreshRef.current()
+      } else {
+        // Pre-Load Data: just re-detect so the Load Data button appears once
+        // the team has at least one member. Don't auto-trigger preload — that
+        // navigates GO pages and must stay user-initiated.
+        setTeamData(detectTeam(reader))
+      }
     }
 
     const schedule = () => {
@@ -301,7 +317,7 @@ export function useTeamLoader(reader: GOReader) {
       window.clearInterval(checkId)
       if (timerId !== null) window.clearTimeout(timerId)
     }
-  }, [teamData?.teamId, assetsLoaded])
+  }, [teamData?.teamId, reader])
 
   return {
     teamData,

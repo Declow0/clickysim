@@ -6,6 +6,8 @@ Chrome MV3 extension injected into [Genshin Optimizer](https://frzyc.github.io/g
 
 ## Commands
 
+First-time setup: `git submodule update --init --depth 1 && npm install`. Then `npm run extract-data` to generate `src/data/` from vendor sources.
+
 ```bash
 npm run dev              # Watch-mode build
 npm run build            # Production build → dist/
@@ -25,6 +27,7 @@ Load extension: `chrome://extensions/` → Developer mode → Load unpacked → 
 - **Zero external network.** Only reads `frzyc.github.io` DOM/localStorage; loads WASM via `chrome.runtime.getURL()`. Manifest is least-privilege (no `externally_connectable`, no `web_accessible_resources`); the service worker rejects any `runtime.onMessage` whose `sender.id` isn't this extension.
 - **No HTML strings.** `scripts/lint-security.ts` forbids `innerHTML`/`outerHTML`/`insertAdjacentHTML`/`document.write`/`dangerouslySetInnerHTML`/`eval`/`new Function`/string-form `setTimeout`/dynamic `import()` in `src/`. Build DOM with `createElement` + `textContent`. Escape only when statically safe: append `// lint-security-allow: <ruleId> — <reason>`.
 - **Preact, not React.** Import `h` from `preact`, hooks from `preact/hooks`. Path alias `@/` → `src/`.
+- **Test colocation.** Place tests as `<dir>/__tests__/<name>.test.ts` next to the source (e.g. `domain/foo.ts` + `domain/__tests__/foo.test.ts`). Holds in both `src/` and `tests/e2e/lib/`.
 
 ## Architecture, conventions, and maintenance
 

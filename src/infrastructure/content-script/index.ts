@@ -139,8 +139,8 @@ async function init() {
       new Promise<GcsimRawResult>((resolve, reject) => {
         const timeout = setTimeout(() => {
           chrome.runtime.onMessage.removeListener(listener)
-          reject(new Error('WASM simulation timeout (120s)'))
-        }, 120_000)
+          reject(new Error('WASM simulation timeout (600s)'))
+        }, 600_000)
         function listener(msg: ExtensionMessage): void {
           if (msg.target !== 'content') return
           if (msg.type === 'SIM_RESULT' && msg.level === 'ideal') {

@@ -11,11 +11,7 @@ import type { EnemyConfig, RotationEntry, SimOptions } from '@/domain/rotation'
 import { findFirstStep } from '@/domain/rotation'
 import { charKeyToGcsim, generateFullConfig } from '@/domain/simulation/config-generator'
 import { adaptGcsimResult } from '@/domain/simulation/result-adapter'
-import type {
-  DpsBreakdownEntry,
-  GcsimRawResult,
-  GcsimRawStats,
-} from '@/domain/simulation/types'
+import type { DpsBreakdownEntry, GcsimRawResult, GcsimRawStats } from '@/domain/simulation/types'
 import type { TeamData } from '@/domain/team'
 import type { GOReader } from '@/features/team/go-reader'
 
@@ -67,6 +63,7 @@ export async function handleTestRun(
     try {
       raw = await runSimulation(config)
     } catch (err) {
+      // biome-ignore lint/suspicious/noConsole: e2e diagnostics — log failing gcsim config so triage from CI logs is possible
       console.error(`[clickysim-e2e] simulation failed; config was:\n${config}`)
       throw err
     }

@@ -1,0 +1,975 @@
+{
+    "format": "GOOD",
+    "dbVersion": 25,
+    "source": "Genshin Optimizer",
+    "version": 3,
+    "characters": [
+        {
+            "key": "Flins",
+            "level": 90,
+            "ascension": 6,
+            "talent": {
+                "auto": 1,
+                "skill": 10,
+                "burst": 10
+            },
+            "constellation": 6,
+            "id": "Flins"
+        },
+        {
+            "key": "Ineffa",
+            "level": 90,
+            "ascension": 6,
+            "talent": {
+                "auto": 1,
+                "skill": 10,
+                "burst": 8
+            },
+            "constellation": 2,
+            "id": "Ineffa"
+        },
+        {
+            "key": "Xilonen",
+            "level": 90,
+            "ascension": 6,
+            "talent": {
+                "auto": 10,
+                "skill": 10,
+                "burst": 8
+            },
+            "constellation": 6,
+            "id": "Xilonen"
+        },
+        {
+            "key": "Furina",
+            "level": 100,
+            "ascension": 6,
+            "talent": {
+                "auto": 4,
+                "skill": 10,
+                "burst": 10
+            },
+            "constellation": 2,
+            "id": "Furina"
+        }
+    ],
+    "weapons": [
+        {
+            "key": "BloodsoakedRuins",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 2,
+            "location": "Flins",
+            "lock": true,
+            "id": "weapon_4"
+        },
+        {
+            "key": "FracturedHalo",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 1,
+            "location": "Ineffa",
+            "lock": false,
+            "id": "weapon_180"
+        },
+        {
+            "key": "PeakPatrolSong",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 2,
+            "location": "Xilonen",
+            "lock": false,
+            "id": "weapon_174"
+        },
+        {
+            "key": "SplendorOfTranquilWaters",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 1,
+            "location": "Furina",
+            "lock": true,
+            "id": "weapon_164"
+        },
+        {
+            "key": "FavoniusSword",
+            "level": 90,
+            "ascension": 6,
+            "refinement": 5,
+            "location": "",
+            "lock": false,
+            "id": "weapon_6"
+        }
+    ],
+    "artifacts": [
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "flower",
+            "mainStatKey": "hp",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 32
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "hp_",
+                    "value": 11.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14.8
+                }
+            ],
+            "location": "",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_282"
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "plume",
+            "mainStatKey": "atk",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 58
+                },
+                {
+                    "key": "def_",
+                    "value": 6.6
+                },
+                {
+                    "key": "critRate_",
+                    "value": 10.1
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                }
+            ],
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_332"
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "sands",
+            "mainStatKey": "hp_",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 538
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11
+                },
+                {
+                    "key": "def",
+                    "value": 56
+                },
+                {
+                    "key": "critRate_",
+                    "value": 7
+                }
+            ],
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_297"
+        },
+        {
+            "setKey": "TenacityOfTheMillelith",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "goblet",
+            "mainStatKey": "hp_",
+            "substats": [
+                {
+                    "key": "hp",
+                    "value": 508
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "critRate_",
+                    "value": 10.1
+                },
+                {
+                    "key": "atk_",
+                    "value": 9.9
+                }
+            ],
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_114"
+        },
+        {
+            "setKey": "ADayCarvedFromRisingWinds",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "circlet",
+            "mainStatKey": "critDMG_",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                },
+                {
+                    "key": "def",
+                    "value": 32
+                },
+                {
+                    "key": "critRate_",
+                    "value": 8.9
+                },
+                {
+                    "key": "hp_",
+                    "value": 15.7
+                }
+            ],
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_305"
+        },
+        {
+            "setKey": "NightOfTheSkysUnveiling",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "circlet",
+            "mainStatKey": "critDMG_",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 15.7
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11
+                },
+                {
+                    "key": "atk",
+                    "value": 16
+                }
+            ],
+            "location": "Flins",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_11"
+        },
+        {
+            "setKey": "NightOfTheSkysUnveiling",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "flower",
+            "mainStatKey": "hp",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 21
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "critRate_",
+                    "value": 13.2
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                }
+            ],
+            "location": "Flins",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_234"
+        },
+        {
+            "setKey": "NightOfTheSkysUnveiling",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "goblet",
+            "mainStatKey": "atk_",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 21
+                },
+                {
+                    "key": "def_",
+                    "value": 11.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 26.4
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 10.4
+                }
+            ],
+            "location": "Flins",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_10"
+        },
+        {
+            "setKey": "NightOfTheSkysUnveiling",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "sands",
+            "mainStatKey": "atk_",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 5.8
+                },
+                {
+                    "key": "critRate_",
+                    "value": 3.9
+                },
+                {
+                    "key": "eleMas",
+                    "value": 89
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 13.2
+                }
+            ],
+            "location": "Flins",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_8"
+        },
+        {
+            "setKey": "ArchaicPetra",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "plume",
+            "mainStatKey": "atk",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                },
+                {
+                    "key": "critRate_",
+                    "value": 13.6
+                },
+                {
+                    "key": "atk_",
+                    "value": 5.3
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 19.4
+                }
+            ],
+            "location": "Flins",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_285"
+        },
+        {
+            "setKey": "GildedDreams",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "sands",
+            "mainStatKey": "atk_",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 18.7
+                },
+                {
+                    "key": "atk",
+                    "value": 29
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 12.3
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                }
+            ],
+            "location": "Ineffa",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_201"
+        },
+        {
+            "setKey": "GildedDreams",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "circlet",
+            "mainStatKey": "critRate_",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 8.2
+                },
+                {
+                    "key": "def_",
+                    "value": 7.3
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 20.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 54
+                }
+            ],
+            "location": "Ineffa",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_67"
+        },
+        {
+            "setKey": "MarechausseeHunter",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "goblet",
+            "mainStatKey": "atk_",
+            "substats": [
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 6.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 37
+                },
+                {
+                    "key": "critRate_",
+                    "value": 12.8
+                }
+            ],
+            "location": "Ineffa",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_299"
+        },
+        {
+            "setKey": "GildedDreams",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "plume",
+            "mainStatKey": "atk",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 20.2
+                },
+                {
+                    "key": "eleMas",
+                    "value": 23
+                },
+                {
+                    "key": "atk_",
+                    "value": 9.3
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 12.3
+                }
+            ],
+            "location": "Ineffa",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_60"
+        },
+        {
+            "setKey": "GildedDreams",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "flower",
+            "mainStatKey": "hp",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 9.7
+                },
+                {
+                    "key": "atk",
+                    "value": 33
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 13.2
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.2
+                }
+            ],
+            "location": "Ineffa",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_54"
+        },
+        {
+            "setKey": "ScrollOfTheHeroOfCinderCity",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "circlet",
+            "mainStatKey": "critRate_",
+            "substats": [
+                {
+                    "key": "atk_",
+                    "value": 15.2
+                },
+                {
+                    "key": "hp",
+                    "value": 239
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 21
+                },
+                {
+                    "key": "def_",
+                    "value": 5.8
+                }
+            ],
+            "location": "Xilonen",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_192"
+        },
+        {
+            "setKey": "ScrollOfTheHeroOfCinderCity",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "goblet",
+            "mainStatKey": "def_",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 23
+                },
+                {
+                    "key": "critRate_",
+                    "value": 7.8
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14
+                },
+                {
+                    "key": "atk_",
+                    "value": 14.6
+                }
+            ],
+            "location": "Xilonen",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_30"
+        },
+        {
+            "setKey": "ScrollOfTheHeroOfCinderCity",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "plume",
+            "mainStatKey": "atk",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 25.6
+                },
+                {
+                    "key": "hp_",
+                    "value": 4.1
+                },
+                {
+                    "key": "def_",
+                    "value": 13.9
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                }
+            ],
+            "location": "Xilonen",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_28"
+        },
+        {
+            "setKey": "ScrollOfTheHeroOfCinderCity",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "flower",
+            "mainStatKey": "hp",
+            "substats": [
+                {
+                    "key": "critDMG_",
+                    "value": 13.2
+                },
+                {
+                    "key": "critRate_",
+                    "value": 11.3
+                },
+                {
+                    "key": "def",
+                    "value": 39
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 6.5
+                }
+            ],
+            "location": "Xilonen",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_186"
+        },
+        {
+            "setKey": "ObsidianCodex",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "sands",
+            "mainStatKey": "def_",
+            "substats": [
+                {
+                    "key": "def",
+                    "value": 44
+                },
+                {
+                    "key": "critRate_",
+                    "value": 13.2
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 5.8
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7
+                }
+            ],
+            "location": "Xilonen",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_228"
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "goblet",
+            "mainStatKey": "hp_",
+            "substats": [
+                {
+                    "key": "critRate_",
+                    "value": 7.8
+                },
+                {
+                    "key": "atk",
+                    "value": 31
+                },
+                {
+                    "key": "def_",
+                    "value": 13.9
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11
+                }
+            ],
+            "location": "Furina",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_253"
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "plume",
+            "mainStatKey": "atk",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 9.3
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 10.4
+                },
+                {
+                    "key": "atk_",
+                    "value": 4.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 21.8
+                }
+            ],
+            "location": "Furina",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_248"
+        },
+        {
+            "setKey": "BloodstainedChivalry",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "circlet",
+            "mainStatKey": "critRate_",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 16.9
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 5.4
+                },
+                {
+                    "key": "enerRech_",
+                    "value": 11.7
+                },
+                {
+                    "key": "hp",
+                    "value": 418
+                }
+            ],
+            "location": "Furina",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_266"
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "sands",
+            "mainStatKey": "enerRech_",
+            "substats": [
+                {
+                    "key": "hp_",
+                    "value": 15.8
+                },
+                {
+                    "key": "critRate_",
+                    "value": 6.2
+                },
+                {
+                    "key": "hp",
+                    "value": 538
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 7.8
+                }
+            ],
+            "location": "Furina",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_250"
+        },
+        {
+            "setKey": "GoldenTroupe",
+            "rarity": 5,
+            "level": 20,
+            "slotKey": "flower",
+            "mainStatKey": "hp",
+            "substats": [
+                {
+                    "key": "eleMas",
+                    "value": 58
+                },
+                {
+                    "key": "hp_",
+                    "value": 9.9
+                },
+                {
+                    "key": "critRate_",
+                    "value": 2.7
+                },
+                {
+                    "key": "critDMG_",
+                    "value": 14
+                }
+            ],
+            "location": "Furina",
+            "lock": true,
+            "unactivatedSubstats": [],
+            "id": "artifact_45"
+        }
+    ],
+    "generatedBuildList": [],
+    "optConfigs": [],
+    "buildTcs": [],
+    "charMetas": [],
+    "builds": [
+        {
+            "name": "Millelith",
+            "description": "",
+            "weaponId": "weapon_6",
+            "artifactIds": {
+                "flower": "artifact_282",
+                "plume": "artifact_332",
+                "sands": "artifact_297",
+                "goblet": "artifact_114",
+                "circlet": "artifact_305"
+            },
+            "id": "build_0"
+        }
+    ],
+    "teamchars": [
+        {
+            "key": "Flins",
+            "name": "Flins Loadout",
+            "description": "",
+            "customMultiTargets": [],
+            "bonusStats": {},
+            "hitMode": "hit",
+            "buildIds": [
+                "build_66"
+            ],
+            "buildTcIds": [],
+            "optConfigId": "optConfig_8",
+            "id": "teamchar_8"
+        },
+        {
+            "key": "Ineffa",
+            "name": "Ineffa Loadout",
+            "description": "",
+            "customMultiTargets": [],
+            "bonusStats": {},
+            "hitMode": "avgHit",
+            "buildIds": [
+                "build_33"
+            ],
+            "buildTcIds": [],
+            "optConfigId": "optConfig_46",
+            "id": "teamchar_46"
+        },
+        {
+            "key": "Xilonen",
+            "name": "Xilonen Loadout",
+            "description": "",
+            "customMultiTargets": [],
+            "bonusStats": {},
+            "hitMode": "avgHit",
+            "buildIds": [
+                "build_67"
+            ],
+            "buildTcIds": [],
+            "optConfigId": "optConfig_4",
+            "id": "teamchar_4"
+        },
+        {
+            "key": "Furina",
+            "name": "Furina Loadout",
+            "description": "",
+            "customMultiTargets": [],
+            "bonusStats": {},
+            "hitMode": "avgHit",
+            "reaction": "",
+            "buildIds": [
+                "build_0"
+            ],
+            "buildTcIds": [],
+            "optConfigId": "optConfig_10",
+            "id": "teamchar_10"
+        }
+    ],
+    "teams": [
+        {
+            "name": "Team",
+            "description": "",
+            "enemyOverride": {
+                "enemyLevel": 100,
+                "enemyDefRed_": 0,
+                "enemyDefIgn_": 0,
+                "physical_enemyRes_": 10,
+                "anemo_enemyRes_": 10,
+                "geo_enemyRes_": 10,
+                "electro_enemyRes_": 10,
+                "hydro_enemyRes_": 10,
+                "pyro_enemyRes_": 10,
+                "cryo_enemyRes_": 10,
+                "dendro_enemyRes_": 10
+            },
+            "conditional": {
+                "resonance": {}
+            },
+            "loadoutData": [
+                {
+                    "teamCharId": "teamchar_8",
+                    "buildType": "equipped",
+                    "buildId": "build_66",
+                    "buildTcId": "",
+                    "compare": false,
+                    "compareType": "equipped",
+                    "compareBuildId": "",
+                    "compareBuildTcId": ""
+                },
+                {
+                    "teamCharId": "teamchar_46",
+                    "buildType": "equipped",
+                    "buildId": "build_33",
+                    "buildTcId": "",
+                    "compare": true,
+                    "compareType": "equipped",
+                    "compareBuildId": "",
+                    "compareBuildTcId": ""
+                },
+                {
+                    "teamCharId": "teamchar_4",
+                    "buildType": "equipped",
+                    "buildId": "build_67",
+                    "buildTcId": "",
+                    "compare": false,
+                    "compareType": "equipped",
+                    "compareBuildId": "",
+                    "compareBuildTcId": ""
+                },
+                {
+                    "teamCharId": "teamchar_10",
+                    "buildType": "real",
+                    "buildId": "build_0",
+                    "buildTcId": "",
+                    "compare": false,
+                    "compareType": "equipped",
+                    "compareBuildId": "",
+                    "compareBuildTcId": ""
+                }
+            ],
+            "lastEdit": 1777159273414,
+            "id": "team_36"
+        }
+    ],
+    "dbMeta": {
+        "name": "Database 1",
+        "lastEdit": 1777159899018,
+        "gender": "F"
+    }
+}

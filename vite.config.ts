@@ -22,7 +22,7 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    exclude: ['vendor/**', 'node_modules/**'],
+    exclude: ['vendor/**', 'node_modules/**', 'tests/e2e/scenarios/**'],
     coverage: {
       include: [
         'src/domain/**',

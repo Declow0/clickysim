@@ -15,11 +15,11 @@ function getTeamIdFromHash(): string | null {
   return match?.[1] ?? null
 }
 
-function detectTeam(reader: GOReader): TeamData | null {
+export function detectTeam(reader: GOReader, overrideTeamId?: string): TeamData | null {
   try {
-    const teamId = getTeamIdFromHash()
-    if (!teamId) return null
-    const idPart = teamId.replace('team_', '')
+    const fullId = overrideTeamId ?? getTeamIdFromHash()
+    if (!fullId) return null
+    const idPart = fullId.replace('team_', '')
     const team = reader.readTeam(idPart)
     if (!team) return null
 

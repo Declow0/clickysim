@@ -125,6 +125,45 @@ async function init() {
   }, 1000)
 
   tryInject()
+
+  if (import.meta.env.MODE === 'e2e') {
+    const [{ handleTestRun, mountTestHook }, { detectTeam }] = await Promise.all([
+      import('./test-hook'),
+      import('@/features/team/useTeamLoader'),
+    ])
+    type GcsimRawResult = import('@/domain/simulation/types').GcsimRawResult
+    type ExtensionMessage = import('@/infrastructure/messaging/types').ExtensionMessage
+    const reader = new GOReader()
+
+    const runSimulation = (config: string): Promise<GcsimRawResult> =>
+      new Promise<GcsimRawResult>((resolve, reject) => {
+        const timeout = setTimeout(() => {
+          chrome.runtime.onMessage.removeListener(listener)
+          reject(new Error('WASM simulation timeout (120s)'))
+        }, 120_000)
+        function listener(msg: ExtensionMessage): void {
+          if (msg.target !== 'content') return
+          if (msg.type === 'SIM_RESULT' && msg.level === 'ideal') {
+            clearTimeout(timeout)
+            chrome.runtime.onMessage.removeListener(listener)
+            resolve(msg.result)
+          } else if (msg.type === 'SIM_ERROR' && msg.level === 'ideal') {
+            clearTimeout(timeout)
+            chrome.runtime.onMessage.removeListener(listener)
+            reject(new Error(msg.error))
+          }
+        }
+        chrome.runtime.onMessage.addListener(listener)
+        chrome.runtime.sendMessage({
+          target: 'offscreen',
+          type: 'RUN_SIMULATION',
+          configs: [{ level: 'ideal', config }],
+        } satisfies ExtensionMessage)
+      })
+
+    mountTestHook((payload) => handleTestRun(payload, reader, detectTeam, runSimulation))
+    log.debug('[E2E] test hook mounted')
+  }
 }
 
 function start() {

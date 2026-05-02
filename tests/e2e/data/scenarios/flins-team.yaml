@@ -1,0 +1,141 @@
+teamId: team_36
+team:
+  - Flins
+  - Ineffa
+  - Xilonen
+  - Furina
+rotation:
+  - id: c1
+    type: condition
+    characterKey: Ineffa
+    conditionType: burst_ready
+    ifSteps:
+      - id: s1
+        characterKey: Ineffa
+        action: burst
+        params: {}
+    elseSteps:
+      - id: s2
+        characterKey: Ineffa
+        action: skill
+        params: {}
+      - id: s3
+        characterKey: Ineffa
+        action: dash
+        params: {}
+  - id: s4
+    characterKey: Furina
+    action: skill
+    params: {}
+  - id: c2
+    type: condition
+    characterKey: Furina
+    conditionType: burst_ready
+    ifSteps:
+      - id: s5
+        characterKey: Furina
+        action: burst
+        params: {}
+    elseSteps: []
+  - id: s6
+    characterKey: Furina
+    action: attack
+    params:
+      count: 2
+  - id: s7
+    characterKey: Xilonen
+    action: skill
+    params: {}
+  - id: s8
+    characterKey: Xilonen
+    action: attack
+    params:
+      count: 4
+  - id: s9
+    characterKey: Flins
+    action: skill
+    params: {}
+  - id: s10
+    characterKey: Flins
+    action: skill
+    params: {}
+  - id: s11
+    characterKey: Flins
+    action: attack
+    params:
+      count: 2
+  - id: s12
+    characterKey: Flins
+    action: burst
+    params: {}
+  - id: s13
+    characterKey: Flins
+    action: attack
+    params:
+      count: 5
+  - id: s14
+    characterKey: Flins
+    action: skill
+    params: {}
+  - id: s15
+    characterKey: Flins
+    action: attack
+    params:
+      count: 2
+  - id: s16
+    characterKey: Flins
+    action: burst
+    params: {}
+  - id: s17
+    characterKey: Flins
+    action: attack
+    params:
+      count: 5
+  - id: s18
+    characterKey: Flins
+    action: skill
+    params: {}
+  - id: s19
+    characterKey: Flins
+    action: attack
+    params:
+      count: 2
+  - id: s20
+    characterKey: Flins
+    action: burst
+    params: {}
+  - id: s21
+    characterKey: Flins
+    action: attack
+    params:
+      count: 4
+simOptions:
+  iterations: 1000
+  swapDelay: 12
+  cycles: 4
+  energyInterval:
+    - 480
+    - 720
+  energyAmount: 1
+  verdantDew: 0
+enemyConfig:
+  level: 100
+  hp: 100000000
+  resistance:
+    physical: 0.1
+    pyro: 0.1
+    hydro: 0.1
+    cryo: 0.1
+    electro: 0.1
+    anemo: 0.1
+    geo: 0.1
+    dendro: 0.1
+  position:
+    x: 0
+    "y": 2.4
+  radius: 2
+  frozen: false
+  immunityOverrides: {}
+weaponParams: {}
+tolerance: 0.1
+numericThreshold: 100

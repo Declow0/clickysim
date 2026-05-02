@@ -20,9 +20,18 @@ mockup/
 docs/*
 !docs/screenshots
 !docs/screenshots/**
+!docs/tech
+!docs/tech/**
 
 # Superpowers brainstorm sessions
 .superpowers/
 
 # Coverage reports
 coverage/
+
+dist-e2e/
+tests/e2e/.cache/
+playwright-report/
+test-results/
+allure-results/
+allure-report/

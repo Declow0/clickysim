@@ -72,7 +72,13 @@ chrome.runtime.onMessage.addListener((message: ExtensionMessage, sender, sendRes
   }
 
   if (message.target === 'content') {
-    chrome.tabs.query({ url: '*://frzyc.github.io/genshin-optimizer/*' }, (tabs) => {
+    // E2E builds also accept localhost so the test harness's content script receives
+    // SIM_RESULT / SIM_ERROR / SIM_PROGRESS broadcasts. Production stays GO-only.
+    const tabUrls =
+      import.meta.env.MODE === 'e2e'
+        ? ['*://frzyc.github.io/genshin-optimizer/*', 'http://localhost:*/*']
+        : ['*://frzyc.github.io/genshin-optimizer/*']
+    chrome.tabs.query({ url: tabUrls }, (tabs) => {
       for (const tab of tabs) {
         if (tab.id) chrome.tabs.sendMessage(tab.id, message).catch(() => {})
       }

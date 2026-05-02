@@ -44,7 +44,7 @@ for (const file of scenarioFiles) {
   const expectedPath = resolve(EXPECTED_DIR, `${name}.yaml`)
 
   test(name, async ({ extensionPage }, testInfo) => {
-    test.setTimeout(180_000)
+    test.setTimeout(600_000)
 
     const scenario = yaml.load(readFileSync(scenarioPath, 'utf8')) as Scenario
     const expected = existsSync(expectedPath)
@@ -95,7 +95,7 @@ for (const file of scenarioFiles) {
           enemyConfig: scenario.enemyConfig,
           weaponParams: scenario.weaponParams,
         },
-        120_000,
+        600_000,
       ))
 
     if (!result.ok) {

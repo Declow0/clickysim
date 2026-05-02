@@ -63,3 +63,9 @@ Init: `git submodule update --init --depth 1`.
 After bumping a submodule, run `npm run extract-data` to regenerate `src/data/` (20 files), `public/locales/` (15 bundles), and `infrastructure/i18n/keys.ts`. Then `npx vitest run` — `gcsim-support-counts.test.ts` snapshots will fail if the supported-char/weapon set grew.
 
 → Step-by-step procedure, UI-string flow, full list of auto-generated files: **[docs/tech/maintenance.md](./docs/tech/maintenance.md)**
+
+## CI / CD
+
+Two GitHub Actions workflows: `ci.yml` (PR / push / dispatch → wasm, codegen, lint, build-and-test, e2e on `ubuntu-latest` with vendor images) and `release.yml` (tags `v*.*.*` → production build + GitHub Release + Chrome Web Store, gated behind `production` environment with required reviewer). All third-party actions pinned to release tags. `public/manifest.json` ships `"version": "0.0.0"` as a dev placeholder; release CI patches `dist/manifest.json` with the tag version before zipping.
+
+→ Workflow stages, artifact flow, required repo configuration (environment, secrets, variables, fork-PR setting), CWS credential setup, release procedure, troubleshooting, threat model: **[docs/tech/ci.md](./docs/tech/ci.md)**

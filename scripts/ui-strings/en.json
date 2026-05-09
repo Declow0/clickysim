@@ -1,0 +1,20 @@
+{
+  "refresh": "Refresh",
+  "export": "Export",
+  "simulate": "Simulate",
+  "loading": "Loading…",
+  "loadData": "Load Data",
+  "noTeamDetected": "No team detected. Open a team page in GO.",
+  "ready": "Ready",
+  "apply": "Apply",
+  "new": "New",
+  "savedSequences": "Saved sequences",
+  "newSequence": "New sequence",
+  "name": "Name",
+  "clickActionsBelowToBuildSequence": "Click actions below to build sequence",
+  "cancel": "Cancel",
+  "save": "Save",
+  "selectCharacterAndAddActions": "Select a character and add actions",
+  "simWarnings_unsupportedSet": "Artifact set \"{{set}}\" is not supported by gcsim — set bonuses will not apply",
+  "omniTooltip": "damage type depends on hero's weapon infusion"
+}

@@ -1,0 +1,8 @@
+[submodule "vendor/gcsim"]
+	path = vendor/gcsim
+	url = https://github.com/genshinsim/gcsim
+	shallow = true
+[submodule "vendor/genshin-optimizer"]
+	path = vendor/genshin-optimizer
+	url = https://github.com/frzyc/genshin-optimizer
+	shallow = true

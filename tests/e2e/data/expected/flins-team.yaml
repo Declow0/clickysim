@@ -1,0 +1,251 @@
+gcsimConfig: |-
+  options iteration=1000 swap_delay=12;
+  energy every interval=480,720 amount=1;
+  target lvl=100 resist=0.1 radius=2 pos=0,2.4 hp=100000000 freeze_resist=1;
+
+  flins char lvl=90/90 cons=6 talent=1,10,10;
+  flins add weapon="bloodsoakedruins" refine=2 lvl=90/90;
+  flins add set="nightoftheskysunveiling" count=4;
+  flins add stats hp=4780 atk=311 atk%=0.932 cd=0.622; # main
+  flins add stats hp%=0.058 atk=16 atk%=0.210 def%=0.117 em=131 cr=0.369 cd=0.644 er=0.396; # sub
+
+  ineffa char lvl=90/90 cons=2 talent=1,10,8;
+  ineffa add weapon="fracturedhalo" refine=1 lvl=90/90;
+  ineffa add set="gildeddreams" count=4;
+  ineffa add stats hp=4780 atk=311 atk%=0.932 cr=0.311; # main
+  ineffa add stats atk=62 atk%=0.175 def%=0.073 em=114 cr=0.287 cd=0.785 er=0.415; # sub
+
+  xilonen char lvl=90/90 cons=6 talent=10,10,8;
+  xilonen add weapon="peakpatrolsong" refine=2 lvl=90/90;
+  xilonen add set="scrolloftheheroofcindercity" count=4;
+  xilonen add stats hp=4780 atk=311 def%=1.166 cr=0.311; # main
+  xilonen add stats hp=239 hp%=0.041 atk%=0.298 def=106 def%=0.197 cr=0.323 cd=0.808 er=0.240; # sub
+
+  furina char lvl=90/90 cons=2 talent=4,10,10;
+  furina add weapon="favoniussword" refine=5 lvl=90/90;
+  furina add set="tenacityofthemillelith" count=4;
+  furina add stats hp=4780 hp%=0.932 atk=311 cd=0.622; # main
+  furina add stats hp=1046 hp%=0.274 atk%=0.099 def=120 def%=0.066 em=58 cr=0.423 cd=0.202 er=0.292; # sub
+
+  active ineffa;
+
+  for let i = 0; i < 4; i = i + 1 {
+    if .ineffa.burst.ready {
+      ineffa burst;
+    } else {
+      ineffa skill;
+      ineffa dash;
+    }
+    furina skill;
+    if .furina.burst.ready {
+      furina burst;
+    }
+    furina attack:2;
+    xilonen skill;
+    xilonen attack:4;
+    flins skill;
+    flins skill;
+    flins attack:2;
+    flins burst;
+    flins attack:5;
+    flins skill;
+    flins attack:2;
+    flins burst;
+    flins attack:5;
+    flins skill;
+    flins attack:2;
+    flins burst;
+    flins attack:4;
+  }
+totalStats:
+  dps:
+    min: 305707
+    q2: 331816
+    mean: 331816
+    max: 347914
+  duration:
+    min: 82.78
+    q2: 85.3
+    mean: 85.3
+    max: 86.3
+rotStats:
+  dps:
+    min: 307872
+    q2: 334166
+    mean: 334166
+    max: 350379
+  duration:
+    min: 20.55
+    q2: 21.18
+    mean: 21.18
+    max: 21.43
+characters:
+  - key: Flins
+    totalDps:
+      mean: 220863
+      min: 190710
+      max: 235154
+    segments:
+      - sourceName: Thunderous Symphony
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 165441
+      - sourceName: The Devil's Wall (C2)
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 19801
+      - sourceName: lunarcharged
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 13982
+      - sourceName: Northland Spearstorm
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 7960
+      - sourceName: Normal 2 (Skill)
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 3898
+      - sourceName: Normal 1 (Skill)
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 3884
+      - sourceName: Normal 3 (Skill)
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 2274
+      - sourceName: Normal 4 (Skill)
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 1880
+      - sourceName: Normal 5 (Skill)
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 1503
+      - sourceName: Normal 4
+        damageElement: omni
+        reaction: null
+        isLunar: false
+        dpsMean: 239
+  - key: Ineffa
+    totalDps:
+      mean: 73591
+      min: 63234
+      max: 81677
+    segments:
+      - sourceName: Birgitta (A1)
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 37810
+      - sourceName: Punishment Edit (C2)
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 14747
+      - sourceName: lunarcharged
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 10072
+      - sourceName: Birgitta
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 8055
+      - sourceName: "Supreme Instruction: Cyclonic Exterminator"
+        damageElement: electro
+        reaction: null
+        isLunar: false
+        dpsMean: 2907
+  - key: Furina
+    totalDps:
+      mean: 30159
+      min: 22189
+      max: 37414
+    segments:
+      - sourceName: lunarcharged
+        damageElement: electro
+        reaction: lunarcharged
+        isLunar: true
+        dpsMean: 12985
+      - sourceName: "Salon Member: Surintendante Chevalmarin"
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 6081
+      - sourceName: "Salon Member: Gentilhomme Usher"
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 5329
+      - sourceName: "Salon Member: Mademoiselle Crabaletta"
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 5057
+      - sourceName: Let the People Rejoice
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 393
+      - sourceName: "Salon Solitaire: Ousia Bubble"
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 233
+      - sourceName: Normal 1
+        damageElement: omni
+        reaction: null
+        isLunar: false
+        dpsMean: 39
+      - sourceName: Normal 2
+        damageElement: omni
+        reaction: null
+        isLunar: false
+        dpsMean: 35
+      - sourceName: Spiritbreath Thorn (Furina)
+        damageElement: hydro
+        reaction: null
+        isLunar: false
+        dpsMean: 8
+  - key: Xilonen
+    totalDps:
+      mean: 7203
+      min: 5029
+      max: 8718
+    segments:
+      - sourceName: Blade Roller 4
+        damageElement: geo
+        reaction: null
+        isLunar: false
+        dpsMean: 2221
+      - sourceName: Blade Roller 3
+        damageElement: geo
+        reaction: null
+        isLunar: false
+        dpsMean: 1727
+      - sourceName: Blade Roller 2
+        damageElement: geo
+        reaction: null
+        isLunar: false
+        dpsMean: 1277
+      - sourceName: Blade Roller 1
+        damageElement: geo
+        reaction: null
+        isLunar: false
+        dpsMean: 1151
+      - sourceName: Yohual's Scratch
+        damageElement: geo
+        reaction: null
+        isLunar: false
+        dpsMean: 827

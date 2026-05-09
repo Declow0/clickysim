@@ -1,0 +1,262 @@
+/* ═══ CHARACTER PANEL ═══ */
+.go-ext-root .char-panel {
+  padding: 8px 20px;
+}
+
+.go-ext-root .char-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@container (max-width: 720px) {
+  .go-ext-root .char-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.go-ext-root .char-card {
+  background: var(--content-dark);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-card);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.go-ext-root .gcsim-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgb(220 50 50 / 85%);
+  color: #fff;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  z-index: 1;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.go-ext-root .char-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.go-ext-root .char-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.go-ext-root .char-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.go-ext-root .char-avatar-fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.go-ext-root .char-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.go-ext-root .char-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.go-ext-root .char-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 11px;
+}
+.go-ext-root .char-level {
+  color: var(--text-secondary);
+}
+.go-ext-root .char-cons {
+  font-weight: 700;
+}
+.go-ext-root .char-talents {
+  display: flex;
+  gap: 6px;
+}
+.go-ext-root .talent-badge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: rgb(255 255 255 / 4%);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.go-ext-root .talent-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+}
+.go-ext-root .talent-icon-fallback {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(255 255 255 / 10%);
+  border-radius: 2px;
+  font-size: 9px;
+  color: var(--text-disabled);
+}
+.go-ext-root .talent-level {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.go-ext-root .char-weapon {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.go-ext-root .weapon-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.go-ext-root .weapon-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.go-ext-root .weapon-icon-fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-disabled);
+}
+.go-ext-root .weapon-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.go-ext-root .weapon-name {
+  font-size: 11px;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.go-ext-root .weapon-meta {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+.go-ext-root .weapon-gear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin-left: auto;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 8%);
+  color: var(--text-secondary);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.go-ext-root .weapon-gear-btn:hover {
+  opacity: 1;
+  background: rgb(255 255 255 / 15%);
+}
+.go-ext-root .weapon-popover-anchor {
+  position: absolute;
+  right: 8px;
+  top: 100%;
+  z-index: 20;
+}
+.go-ext-root .char-stats-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.go-ext-root .stat-badge {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgb(255 255 255 / 4%);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.go-ext-root .stat-icon {
+  width: 12px;
+  height: 12px;
+}
+.go-ext-root .stat-value {
+  font-size: 10px;
+  color: var(--text-primary);
+}
+.go-ext-root .char-artifacts {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+}
+.go-ext-root .artifact-set {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.go-ext-root .artifact-set-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.go-ext-root .artifact-set-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.go-ext-root .artifact-set-icon-fallback {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+}
+.go-ext-root .artifact-set-label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.go-ext-root .no-set {
+  font-size: 11px;
+  color: var(--text-disabled);
+}
+.go-ext-root .artifact-set.set-chip-unsupported {
+  outline: 1px solid var(--error);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.go-ext-root .artifact-set.set-chip-unsupported .artifact-set-label {
+  color: var(--error);
+}

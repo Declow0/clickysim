@@ -6,9 +6,22 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 5
     versioning-strategy: "increase"
+    # Only majors + security updates. The `version-update:` prefix scopes the
+    # ignore rule to scheduled version updates; security updates pass through
+    # regardless of severity / semver type.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"

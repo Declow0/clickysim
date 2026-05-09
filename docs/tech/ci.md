@@ -1,6 +1,6 @@
 # CI / CD
 
-Two GitHub Actions workflows: `ci.yml` (validation on every PR / push to main / manual dispatch) and `release.yml` (production build + publish on `v*.*.*` tags). Both run on `ubuntu-latest` with vendor container images (`golang:1.25`, `node:24`, `mcr.microsoft.com/playwright:v1.59.1-noble`) — no `setup-node` / `setup-go` actions needed. All third-party actions pinned to a release tag (`@v6.0.2`, `@v7.0.1`, `@v8.0.1`, `@v2.6.2`); update by bumping the version in the YAML.
+Two GitHub Actions workflows: `ci.yml` (validation on every PR / push to main / manual dispatch) and `release.yml` (production build + publish on `v*.*.*` tags). Both run on `ubuntu-latest` with vendor container images (`golang:1.25`, `node:24`, `mcr.microsoft.com/playwright:v1.59.1-noble`) — no `setup-node` / `setup-go` actions needed. All third-party actions pinned to a release tag (`@v6.0.2`, `@v7.0.1`, `@v8.0.1`, `@v3.0.0`); update by bumping the version in the YAML.
 
 `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true` is set at workflow level in both files. This opts in to Node 24 for every JavaScript action regardless of whether the action's own `runs.using` field still says `node20`. Removes the deprecation banner that otherwise shows up on every run until June 2026.
 
@@ -33,7 +33,7 @@ Triggers only on tags matching `v*.*.*`. Five jobs:
 | `wasm` | `golang:1.25` | — | Same step body as `ci.yml`. |
 | `codegen` | `node:24` | — | Same step body as `ci.yml`. |
 | `production-build` | `node:24` | — | Tag regex check → `npm ci && npm run lint && npm test && npm run build` → patch `dist/manifest.json` version → zip → upload `extension-zip`. **Runs without secrets.** |
-| `github-release` | `node:24` | `production` | `softprops/action-gh-release@v2.6.2` creates the Release with the zip attached. Auto-generated release notes from commit log. |
+| `github-release` | `node:24` | `production` | `softprops/action-gh-release@v3.0.0` creates the Release with the zip attached. Auto-generated release notes from commit log. |
 | `cws-publish` | `node:24` | `production` | `chrome-webstore-upload-cli@3.5.0 upload --auto-publish` to Chrome Web Store. |
 
 Tag format is enforced as a hard precondition in the first step of `production-build`:

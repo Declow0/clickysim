@@ -37,7 +37,7 @@
     "@types/js-yaml": "^4.0.9",
     "@vitest/coverage-v8": "^4.1.4",
     "allure-commandline": "^2.38.1",
-    "allure-playwright": "^3.7.1",
+    "allure-playwright": "^3.7.2",
     "happy-dom": "^20.9.0",
     "js-yaml": "^4.1.1",
     "knip": "^6.4.1",

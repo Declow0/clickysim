@@ -24,7 +24,7 @@
     "production": "tsx scripts/production.ts"
   },
   "dependencies": {
-    "i18next": "^25.10.10",
+    "i18next": "^26.3.0",
     "preact": "^10.29.1"
   },
   "devDependencies": {

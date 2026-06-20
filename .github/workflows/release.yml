@@ -18,7 +18,7 @@ jobs:
     container: golang:1.25
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.0
         with:
           submodules: false
           persist-credentials: false
@@ -54,7 +54,7 @@ jobs:
     container: node:24
     steps:
       - name: Checkout
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.0
         with:
           submodules: false
           persist-credentials: false
@@ -97,7 +97,7 @@ jobs:
           echo "TAG_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
 
       - name: Checkout
-        uses: actions/checkout@v6.0.2
+        uses: actions/checkout@v7.0.0
         with:
           submodules: false
           persist-credentials: false
